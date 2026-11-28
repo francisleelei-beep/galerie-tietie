@@ -1,1211 +1,1535 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Galerie Tietie</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-<style>
-  /* ==============================================
-     RESET
-     ============================================== */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --paper:  #faf9f6;
-    --white:  #ffffff;
-    --sumi:   #1a1815;
-    --ink:    #3a3732;
-    --muted:  #9a9590;
-    --hair:   #d8d4ce;
-    --vermillion: #c2491f;
-    --indigo:  #2c4a6e;
-    --kinari:  #f5f0e8;
-  }
-
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-  body {
-    font-family: "Jost", "Noto Serif JP", "Noto Serif SC", "PingFang SC", "Hiragino Mincho ProN", serif;
-    font-weight: 300;
-    background: var(--paper);
-    color: var(--ink);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    background-image:
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
-    background-size: 300px 300px;
-  }
-
-  /* ==============================================
-     SCROLL REVEAL
-     ============================================== */
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  .container {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 0 72px;
-  }
-
-  /* ==============================================
-     HERO
-     ============================================== */
-  .hero {
-    padding: 120px 0 80px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 96px;
-    align-items: end;
-    border-bottom: 1px solid var(--hair);
-    margin-bottom: 80px;
-  }
-  .hero-left .catalog-no {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 28px;
-  }
-  .hero-left h1 {
-    font-family: "Cormorant Garamond", serif;
-    font-size: clamp(54px, 7.5vw, 88px);
-    font-weight: 300;
-    line-height: 0.9;
-    letter-spacing: -0.01em;
-    color: var(--sumi);
-  }
-  .hero-left .japanese {
-    font-family: "Cormorant Garamond", serif;
-    font-style: italic;
-    font-size: clamp(16px, 2vw, 20px);
-    font-weight: 400;
-    color: var(--muted);
-    margin-top: 10px;
-    letter-spacing: 0.04em;
-  }
-  .hero-right {
-    padding-bottom: 8px;
-  }
-  .hero-right .names {
-    font-family: "Jost", sans-serif;
-    font-size: 13px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 2;
-    letter-spacing: 0.04em;
-  }
-  .hero-right .names strong {
-    font-weight: 400;
-    color: var(--ink);
-  }
-
-  /* Hero featured artwork */
-  .hero-art {
-    margin-top: 56px;
-    cursor: pointer;
-    position: relative;
-    max-width: 520px;
-  }
-  .hero-art .mat {
-    background: var(--white);
-    padding: 32px 32px 42px;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.03);
-    transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .hero-art:hover .mat {
-    box-shadow: 0 2px 2px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.05);
-    transform: translateY(-3px);
-  }
-  .hero-art .mat img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .hero-art .plate-label {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-align: right;
-    margin-top: 10px;
-  }
-
-  /* ==============================================
-     INTRO
-     ============================================== */
-  .intro {
-    max-width: 480px;
-    margin: 0 0 120px;
-    padding: 0;
-  }
-  .intro blockquote {
-    font-family: "Cormorant Garamond", serif;
-    font-style: italic;
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.65;
-    color: var(--muted);
-    border: none;
-    padding: 0;
-  }
-  .intro .attr {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--vermillion);
-    margin-top: 14px;
-  }
-
-  /* ==============================================
-     SECTION HEADER
-     ============================================== */
-  .section-head {
-    margin-bottom: 40px;
-    padding-top: 24px;
-  }
-  .section-head .num {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.22em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .section-head h2 {
-    font-family: "Cormorant Garamond", serif;
-    font-size: clamp(24px, 3vw, 34px);
-    font-weight: 400;
-    color: var(--sumi);
-    letter-spacing: 0.01em;
-  }
-
-  /* ==============================================
-     GALLERY — compact 4-col grid
-     Small thumbnails invite clicks
-     ============================================== */
-  .gallery-section {
-    margin-bottom: 120px;
-  }
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-  .gi {
-    cursor: pointer;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .gi:hover { z-index: 2; transform: translateY(-2px); }
-
-  .gi .mat {
-    background: var(--white);
-    box-shadow: 0 1px 1px rgba(0,0,0,0.03), 0 1px 4px rgba(0,0,0,0.02);
-    transition: box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    overflow: hidden;
-    position: relative;
-    padding: 6px;
-    aspect-ratio: 3 / 4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .gi:hover .mat {
-    box-shadow: 0 2px 2px rgba(0,0,0,0.04), 0 6px 18px rgba(0,0,0,0.04);
-  }
-  .gi .mat img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-    background: #fefdfb;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .gi:hover .mat img { transform: scale(1.03); }
-
-  /* Tiny index number on hover */
-  .gi .index {
-    position: absolute;
-    z-index: 3;
-    font-family: "Jost", sans-serif;
-    font-size: 9px;
-    font-weight: 400;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    bottom: 8px;
-    right: 10px;
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-  .gi:hover .index { opacity: 1; }
-
-  /* ==============================================
-     COMING SOON
-     ============================================== */
-  /* Caption below each artwork */
-  .gi .caption {
-    padding: 8px 4px 2px;
-  }
-  .gi .cap-title {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 13px;
-    font-weight: 400;
-    font-style: italic;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-  .gi .cap-medium {
-    font-family: "Jost", sans-serif;
-    font-size: 9px;
-    font-weight: 300;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-    margin-top: 2px;
-  }
-  .gi .cap-note {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 12px;
-    font-weight: 400;
-    font-style: italic;
-    color: var(--vermillion);
-    line-height: 1.4;
-    margin-top: 4px;
-    display: none;
-  }
-  .gi:hover .cap-note { display: block; }
-
-  .coming-section {
-    margin-bottom: 120px;
-  }
-  .coming-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .coming-card {
-    aspect-ratio: 4/5;
-    background: var(--white);
-    border: 1px solid var(--hair);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 14px;
-    transition: border-color 0.4s, background 0.4s;
-  }
-  .coming-card:hover {
-    border-color: #c5bfb5;
-    background: #fefefc;
-  }
-  .coming-card .mark {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 48px;
-    font-weight: 300;
-    color: var(--hair);
-    line-height: 1;
-    transition: color 0.4s;
-  }
-  .coming-card:hover .mark { color: #c5bfb5; }
-  .coming-card .tag {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ==============================================
-     BIO — small, off-center
-     ============================================== */
-  .bio-section {
-    margin-bottom: 120px;
-  }
-  .bio-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 20px;
-  }
-  .bio-content {
-    grid-column: 7 / span 5;
-  }
-  .bio-content .eyebrow {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--vermillion);
-    margin-bottom: 16px;
-  }
-  .bio-content p {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-  .bio-content p strong {
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .bio-pills {
-    display: flex;
-    gap: 8px;
-    margin-top: 20px;
-    flex-wrap: wrap;
-  }
-  .bio-pills span {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 5px 14px;
-    border: 1px solid var(--hair);
-    color: var(--muted);
-    transition: border-color 0.35s, color 0.35s;
-  }
-  .bio-pills span:hover {
-    border-color: var(--vermillion);
-    color: var(--vermillion);
-  }
-
-  /* ==============================================
-     RULE — Japanese divider
-     ============================================== */
-  .rule {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: auto;
-    margin: 0 0 96px;
-    color: var(--hair);
-  }
-  .rule::before,
-  .rule::after {
-    content: "";
-    height: 1px;
-    background: var(--hair);
-  }
-  .rule::before { width: 40px; }
-  .rule::after  { width: 60px; }
-
-  /* ==============================================
-     FOOTER SECTION — full-width white band
-     ============================================== */
-  .footer-section {
-    background: var(--white);
-    border-top: 1px solid var(--hair);
-    margin-top: 40px;
-  }
-  .footer {
-    padding: 56px 0 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    color: #b5afa5;
-    text-transform: uppercase;
-  }
-  .footer .footer-logo {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 18px;
-    font-weight: 400;
-    font-style: italic;
-    color: #c5bfb5;
-    text-transform: none;
-    letter-spacing: 0.04em;
-  }
-  .footer .footer-right {
-    text-align: right;
-    line-height: 1.8;
-  }
-
-  /* ==============================================
-     LIGHTBOX — large artwork + description
-     ============================================== */
-  .lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(18,16,12,0.97);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    opacity: 0;
-    transition: opacity 0.4s;
-    overflow-y: auto;
-    padding: 40px 20px;
-  }
-  .lightbox.active { display: flex; opacity: 1; }
-
-  .lb-mat {
-    background: var(--white);
-    padding: 32px 32px 28px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-    max-width: 86vw;
-    display: flex;
-    flex-direction: column;
-  }
-  .lb-mat img {
-    max-width: 80vw;
-    max-height: 58vh;
-    object-fit: contain;
-    display: block;
-  }
-
-  /* Description panel below artwork */
-  .lb-desc {
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid var(--hair);
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 40px;
-  }
-  .lb-desc .left {
-    flex: 1;
-  }
-  .lb-desc .plate-num {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .lb-desc .title {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 22px;
-    font-weight: 400;
-    font-style: italic;
-    color: var(--sumi);
-    line-height: 1.3;
-  }
-  .lb-desc .medium {
-    font-family: "Jost", sans-serif;
-    font-size: 11px;
-    font-weight: 300;
-    color: var(--muted);
-    margin-top: 6px;
-    letter-spacing: 0.04em;
-  }
-  .lb-desc .right {
-    text-align: right;
-    flex-shrink: 0;
-  }
-  .lb-desc .right .note {
-    font-family: "Jost", sans-serif;
-    font-size: 10px;
-    font-weight: 300;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-    line-height: 1.6;
-    max-width: 200px;
-  }
-
-  .lb-counter {
-    font-family: "Jost", sans-serif;
-    font-weight: 300;
-    font-size: 11px;
-    color: rgba(255,255,255,0.3);
-    margin-top: 24px;
-    letter-spacing: 0.18em;
-  }
-
-  .lightbox .close {
-    position: fixed;
-    top: 24px;
-    right: 32px;
-    font-family: "Jost", sans-serif;
-    font-weight: 300;
-    font-size: 32px;
-    color: rgba(255,255,255,0.4);
-    cursor: pointer;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.3s;
-    user-select: none;
-    z-index: 1001;
-  }
-  .lightbox .close:hover { color: rgba(255,255,255,0.85); }
-  .lightbox .nav {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    font-weight: 300;
-    font-size: 44px;
-    color: rgba(255,255,255,0.3);
-    cursor: pointer;
-    width: 56px;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.3s;
-    user-select: none;
-    z-index: 1001;
-  }
-  .lightbox .nav:hover { color: rgba(255,255,255,0.85); }
-  .lightbox .nav.prev { left: 20px; }
-  .lightbox .nav.next { right: 20px; }
-
-  /* ==============================================
-     RESPONSIVE
-     ============================================== */
-  @media (max-width: 1024px) {
-    .container { padding: 0 40px; }
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding: 72px 0 52px;
-      margin-bottom: 52px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6ea">
+  <meta name="description" content="铁铁（吕行）的画。2021 年出生在广州，从两岁起用水彩、蜡笔和彩铅画画。">
+  <title>铁铁的画</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #4a3426;
+      --ink-soft: #6b5344;
+      --paper: #fff6ea;
+      --card: #fffdf9;
+      --line: #f3d7c3;
+      --sun: #ffcf70;
+      --sun-deep: #e0b15a;
+      --focus: #4a3426;
+      --shadow: rgba(120, 72, 40, 0.1);
+      --font: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
     }
-    .hero-art { max-width: 440px; }
-    .gallery { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .bio-content { grid-column: 5 / span 8; }
-    .lb-desc { flex-direction: column; gap: 16px; }
-    .lb-desc .right { text-align: left; }
-    .lb-desc .right .note { max-width: none; }
-    .lb-mat { padding: 20px 20px 20px; }
-    .lb-mat img { max-width: 80vw; max-height: 50vh; }
-    .footer-section { margin-top: 32px; }
-  }
 
-  @media (max-width: 640px) {
-    .container { padding: 0 20px; }
-    .hero { padding: 40px 0 36px; gap: 28px; margin-bottom: 36px; }
-    .hero-left h1 { font-size: 42px; }
-    .hero-art { max-width: 100%; }
-    .hero-art .mat { padding: 16px 16px 22px; }
-    .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .gi .mat { padding: 4px; }
-    .coming-row { grid-template-columns: 1fr; }
-    .coming-card { aspect-ratio: 4/1; min-height: 80px; }
-    .bio-content { grid-column: 1 / span 12; }
-    .intro { margin-bottom: 60px; }
-    .gallery-section, .coming-section, .bio-section { margin-bottom: 80px; }
-    .section-head { margin-bottom: 28px; }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    .lb-mat { padding: 14px 14px 16px; max-width: 94vw; }
-    .lb-mat img { max-width: 88vw; max-height: 42vh; }
-    .lb-desc { gap: 12px; }
-    .lb-desc .title { font-size: 18px; }
-    .lightbox .nav { font-size: 28px; width: 36px; height: 36px; }
-    .lightbox .nav.prev { left: 4px; }
-    .lightbox .nav.next { right: 4px; }
-    .lightbox .close { top: 10px; right: 10px; }
-    .footer { flex-direction: column; gap: 12px; text-align: center; }
-    .footer .footer-right { text-align: center; }
-  }
+    html { scroll-behavior: smooth; }
 
-/* ==============================================
-   EDIT MODE
-   ============================================== */
-.edit-toggle {
-  position: fixed; top: 16px; right: 16px; z-index: 999;
-  width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid var(--hair); background: var(--white);
-  cursor: pointer; font-size: 16px;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0.5; transition: opacity 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-.edit-toggle:hover { opacity: 1; border-color: var(--vermillion); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.edit-toggle.active { opacity: 1; border-color: var(--vermillion); background: var(--vermillion); color: #fff; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(880px 460px at -8% -10%, #ffe4c2 0%, transparent 62%),
+        radial-gradient(680px 400px at 108% -4%, #ffd8d1 0%, transparent 58%),
+        radial-gradient(760px 480px at 90% 100%, #e4f6ea 0%, transparent 52%);
+      font-family: var(--font);
+      font-size: 1.125rem;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
 
-.edit-actions {
-  position: fixed; top: 16px; right: 60px; z-index: 999;
-  display: none; gap: 6px;
-}
-.edit-actions button {
-  font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 0.08em;
-  text-transform: uppercase; padding: 6px 14px;
-  border: 1px solid var(--hair); background: var(--white);
-  color: var(--ink); cursor: pointer;
-  transition: border-color 0.3s, background 0.3s;
-}
-.edit-actions button:hover { border-color: var(--vermillion); }
-.edit-actions button.save-btn { background: var(--vermillion); color: #fff; border-color: var(--vermillion); }
-.edit-actions button.save-btn:hover { background: #a33a1a; }
+    body.viewer-open { overflow: hidden; }
 
-body.edit-mode .edit-actions { display: flex; }
-body.edit-mode .gi .caption { outline: 1px dashed rgba(194,73,31,0.15); outline-offset: 2px; transition: outline-color 0.3s; }
-body.edit-mode .gi .caption:hover { outline-color: rgba(194,73,31,0.5); }
-body.edit-mode .gi [contenteditable]:focus { outline: 2px solid var(--vermillion); outline-offset: 2px; background: rgba(194,73,31,0.03); }
+    img { max-width: 100%; height: auto; }
 
-.toast {
-  position: fixed; bottom: 32px; left: 50%;
-  transform: translateX(-50%) translateY(20px); z-index: 2000;
-  font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 0.06em;
-  background: var(--sumi); color: #fff; padding: 10px 24px; border-radius: 2px;
-  opacity: 0; transition: opacity 0.4s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    ::selection { background: var(--sun); color: var(--ink); }
 
-/* ==============================================
-   JAPANESE-INSPIRED CHILD-LIKE TOUCHES
-   ============================================== */
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
 
-/* Softer, warmer accent palette */
-:root {
-  --sakura:    #d4a8a0;
-  --washi:     #f5f0e6;
-  --pencil:    #b8b0a4;
-  --sunlight:  #f0e5d0;
-}
+    .btn, .nav a, .card-link, .hero-art, .brand { touch-action: manipulation; }
 
-/* Hand-drawn squiggle divider */
-.hand-divider {
-  display: flex; justify-content: center; margin: 0 0 72px; opacity: 0.35;
-}
-.hand-divider svg {
-  width: clamp(120px, 20vw, 200px); height: auto;
-}
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: 8px;
+      z-index: 40;
+      padding: 10px 16px;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      transform: translateY(-150%);
+    }
+    .skip:focus { transform: none; }
 
-/* Hero artwork — gentle float */
- gentle-float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-4px); }
-}
-.hero-art .mat {
-  animation: gentle-float 5s ease-in-out infinite;
-}
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin-inline: auto;
+    }
 
-/* Artwork accent — small cropped circle */
-.art-accent {
-  display: inline-block; width: 48px; height: 48px;
-  border-radius: 50%; overflow: hidden;
-  border: 2px solid rgba(180,160,140,0.3);
-  vertical-align: middle; margin-right: 10px; flex-shrink: 0;
-}
-.art-accent img { width: 100%; height: 100%; object-fit: cover; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 246, 234, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(243, 215, 195, 0.9);
+    }
 
-/* Gallery image — soft rounded corners */
-.gi .mat { border-radius: 3px; }
-.gi .mat img { border-radius: 2px; }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
 
-/* Section number — pastel */
-.section-head .num { color: var(--pencil); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      color: inherit;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0;
+    }
 
-/* Hero subtitle — warmer */
-.hero-left .japanese { color: var(--sakura); }
+    .sun { display: block; flex: none; }
+    .sun-sm { width: 36px; height: 36px; }
+    .sun-lg { width: 72px; height: 72px; }
 
-/* Bio pills — softer */
-.bio-pills span { border-radius: 3px; border-color: var(--pencil); color: var(--pencil); opacity: 0.7; }
-.bio-pills span:hover { border-color: var(--sakura); color: var(--sakura); opacity: 1; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* Coming soon cards — softer */
-.coming-card { border-radius: 4px; border-color: rgba(180,160,140,0.2); }
-.coming-card:hover { border-color: rgba(180,160,140,0.4); background: var(--washi); }
-.coming-card .mark { color: rgba(180,160,140,0.25); }
-.coming-card:hover .mark { color: rgba(180,160,140,0.45); }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: inherit;
+      font-weight: 700;
+      text-decoration: none;
+    }
 
-/* Lightbox — warmer */
-.lb-desc .plate-num { color: var(--sakura); }
+    .nav a:active { background: #fff3df; }
 
-/* Footer — warmer */
-.footer { color: var(--pencil); }
-.footer .footer-logo { color: var(--sakura); }
+    main { padding-bottom: 28px; }
 
-/* Hero featured label */
-.hero-art .plate-label { color: var(--sakura); }
-.hero-left .catalog-no { color: var(--pencil); }
+    .hero { padding: 28px 0 12px; }
 
-/* Eyebrow */
-.bio-content .eyebrow { color: var(--sakura); }
+    .hero-grid { display: grid; gap: 22px; }
 
-/* Rule dividers — softer */
-.rule::before, .rule::after { background: rgba(180,160,140,0.2); }
-.rule { color: rgba(180,160,140,0.2); }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-/* Intro attribution */
-.intro .attr { color: var(--sakura); }
+    h1, h2, .quote p, .card-label, .viewer-count {
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.25;
+    }
 
-/* Lightbox chrome — softer */
-.lb-counter { color: rgba(200,180,170,0.4); }
-.lightbox .close { color: rgba(200,180,170,0.4); }
-.lightbox .close:hover { color: rgba(220,200,190,0.85); }
-.lightbox .nav { color: rgba(200,180,170,0.4); }
-.lightbox .nav:hover { color: rgba(220,200,190,0.85); }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 8vw, 4.25rem);
+    }
 
-</style></head><body>
+    .en {
+      margin: 4px 0 0;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
 
-<!-- EDIT MODE UI -->
-<button class="edit-toggle" id="editToggle" title="Edit mode">&#9998;</button>
-<div class="edit-actions" id="editActions">
-  <button class="save-btn" id="btnExport">Save HTML</button>
-  <button id="btnReset">Reset</button>
-</div>
-<div class="toast" id="toast"></div>
+    .hello {
+      margin: 18px 0 0;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.45;
+    }
 
-<div class="container">
+    .lede {
+      margin: 6px 0 0;
+      max-width: 36em;
+    }
 
-  <!-- ===========================================
-       HERO
-       =========================================== -->
+    .rainbow { width: 112px; height: auto; margin-top: 8px; }
 
+    .hero-art {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 14px 16px;
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: 28px;
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 14px 32px var(--shadow);
+    }
 
+    .hero-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
 
+    .quote {
+      margin: 0;
+      padding: 16px 18px 14px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 22px 22px 22px 8px;
+      box-shadow: 5px 5px 0 var(--sun);
+    }
 
+    .quote p {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+      line-height: 1.55;
+    }
 
-  <section class="hero reveal">
-    <div class="hero-left">
-      <p class="catalog-no">Catalog No. 02 &mdash; Spring 2026</p>
-      <h1>Galerie<br>Tietie</h1>
-      <p class="japanese">鉄鉄の画廊</p>
+    .quote footer {
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 60px;
+      padding: 0 24px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--sun);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 0 var(--sun-deep);
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--sun-deep);
+    }
+
+    .hero-follow .btn { margin-top: 16px; }
+
+    .section { padding: 36px 0 8px; scroll-margin-top: 84px; }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+    }
+
+    .section-intro {
+      margin: 0 0 20px;
+      max-width: 38em;
+    }
+
+    .gallery {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .card-link {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      padding: 12px 12px 14px;
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: 24px;
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 10px 24px var(--shadow);
+    }
+
+    .card-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+
+    .card-label {
+      text-align: center;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    .card-note {
+      display: block;
+      margin-top: 2px;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+
+    .series-note {
+      grid-column: 1 / -1;
+      margin: 4px 0 0;
+      padding: 14px 18px;
+      background: #fff;
+      border: 3px solid var(--line);
+      border-radius: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    @media (hover: hover) {
+      .card-link:hover,
+      .hero-art:hover,
+      .nav a:hover {
+        border-color: #e7b89a;
+      }
+    }
+
+    .card-link:active,
+    .hero-art:active { transform: translateY(2px); }
+
+    .note-card,
+    .about-card {
+      padding: clamp(18px, 3vw, 32px);
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 10px 24px var(--shadow);
+    }
+
+    .note-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .note-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .note-card p { margin: 6px 0 0; }
+    .note-card .note-title { margin: 0; }
+
+    .crayon { width: 48px; height: 48px; flex: none; }
+
+    .about-card { max-width: 760px; }
+
+    .about-card p { margin: 0 0 0.85em; }
+    .about-card p:last-of-type { margin-bottom: 0; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #fff;
+      border: 2px solid var(--line);
+      font-weight: 700;
+    }
+
+    .chips li:nth-child(1) { background: #e5f6fb; }
+    .chips li:nth-child(2) { background: #ffe7cf; }
+    .chips li:nth-child(3) { background: #fde3ef; }
+
+    .site-footer {
+      margin-top: 28px;
+      padding: 28px 0 40px;
+      color: var(--ink-soft);
+    }
+
+    .site-footer p { margin: 0 0 4px; }
+
+    .site-footer a {
+      color: inherit;
+      font-weight: 700;
+    }
+
+    .viewer[hidden] { display: none !important; }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100vh;
+      height: 100dvh;
+      padding:
+        max(12px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+      background: var(--paper);
+    }
+
+    .viewer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #viewer-back { min-width: 120px; }
+
+    .viewer-count-block { text-align: right; }
+
+    .viewer-count { margin: 0; font-size: 1.45rem; }
+    .viewer-total { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+
+    .viewer-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewer-frame {
+      max-width: 100%;
+      max-height: 100%;
+      padding: 10px;
+      background: #fff;
+      box-shadow: 0 12px 36px var(--shadow);
+    }
+
+    .viewer-frame img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100dvh - 230px);
+      max-height: calc(100vh - 230px);
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .viewer-caption { text-align: center; }
+
+    .viewer-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .viewer-title[hidden],
+    .viewer-error[hidden] { display: none !important; }
+
+    .viewer-detail {
+      margin: 2px 0 0;
+      color: var(--ink-soft);
+    }
+
+    .viewer-error {
+      margin: 4px 0 0;
+      font-weight: 700;
+    }
+
+    .viewer-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .viewer-nav .btn { width: 100%; }
+
+    .noscript {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      background: #fff;
+      border-radius: 16px;
+    }
+
+    @media (max-height: 520px) {
+      .viewer {
+        display: grid;
+        grid-template-columns: minmax(148px, 200px) minmax(0, 1fr);
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+        grid-template-areas:
+          "back stage"
+          "meta stage"
+          "nav stage"
+          "caption stage";
+        align-items: stretch;
+        column-gap: 12px;
+      }
+      .viewer-top { display: contents; }
+      #viewer-back { grid-area: back; width: 100%; min-height: 48px; align-self: start; }
+      .viewer-count-block { grid-area: meta; text-align: left; align-self: center; }
+      .viewer-nav {
+        grid-area: nav;
+        grid-template-columns: 1fr;
+        align-self: start;
+      }
+      .viewer-nav .btn { min-height: 48px; }
+      .viewer-stage { grid-area: stage; min-height: 0; height: 100%; }
+      .viewer-caption { grid-area: caption; align-self: end; }
+      .viewer-frame { width: 100%; height: 100%; }
+      .viewer-frame img {
+        max-width: 100%;
+        max-height: 100%;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero { padding-top: 40px; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+          "intro art"
+          "follow art";
+        align-items: center;
+        column-gap: 56px;
+        row-gap: 8px;
+      }
+      .hero-intro { grid-area: intro; }
+      .hero-follow { grid-area: follow; align-self: start; }
+      .hero-art { grid-area: art; }
+      .viewer-frame img {
+        max-height: calc(100dvh - 210px);
+        max-height: calc(100vh - 210px);
+      }
+    }
+
+    @media (max-height: 520px) {
+      .viewer-frame img { max-height: 100%; }
+    }
+
+    @media (max-width: 380px) {
+      h1 { font-size: 2.3rem; }
+      .sun-lg { width: 56px; height: 56px; }
+      .btn { padding: 0 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn:active,
+      .card-link:active,
+      .hero-art:active { transform: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#gallery">跳到画</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <svg class="sun sun-sm" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="none" stroke="#e7a322" stroke-width="3" stroke-linecap="round">
+            <path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>
+          </g>
+          <circle cx="32" cy="32" r="14" fill="#ffcf70" stroke="#4a3426" stroke-width="2.5"/>
+          <circle cx="27" cy="30" r="1.8" fill="#4a3426"/>
+          <circle cx="37" cy="30" r="1.8" fill="#4a3426"/>
+          <path d="M26 36.5c1.8 2.6 10.2 2.6 12 0" fill="none" stroke="#4a3426" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        铁铁的画
+      </a>
+      <nav aria-label="页面">
+        <div class="nav">
+          <a href="#gallery">看画</a>
+          <a href="#about">认识铁铁</a>
+        </div>
+      </nav>
     </div>
-    <div class="hero-right">
-      <p class="names">
-        <strong>吕行</strong> &nbsp;Tietie &nbsp;<strong>Jasmine Lü</strong><br>
-        2021, Guangzhou &mdash;<br>
-        Works on paper,<br>
-        twenty-eight plates.
-      </p>
-    </div>
-  </section>
+  </header>
 
-  <div class="hero-art reveal" onclick="openLightbox(0)">
-    <div class="mat">
-      <img src="images/thumbs/thumb_01.jpg" alt="Featured work — Plate 01" loading="eager">
-      <p class="plate-label">Plate 01</p>
-    </div>
-  </div>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-intro">
+          <div class="title-row">
+            <svg class="sun sun-lg" viewBox="0 0 64 64" aria-hidden="true">
+              <g fill="none" stroke="#e7a322" stroke-width="3" stroke-linecap="round">
+                <path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>
+              </g>
+              <circle cx="32" cy="32" r="14" fill="#ffcf70" stroke="#4a3426" stroke-width="2.5"/>
+              <circle cx="27" cy="30" r="1.8" fill="#4a3426"/>
+              <circle cx="37" cy="30" r="1.8" fill="#4a3426"/>
+              <path d="M26 36.5c1.8 2.6 10.2 2.6 12 0" fill="none" stroke="#4a3426" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h1>铁铁的画</h1>
+              <p class="en" lang="en">Tietie's pictures</p>
+            </div>
+          </div>
+          <p class="hello">你好！我是铁铁。</p>
+          <p class="lede">我喜欢画画。点一下，就能看大图。</p>
+          <svg class="rainbow" viewBox="0 0 120 48" aria-hidden="true">
+            <path d="M8 44Q60 4 112 44" fill="none" stroke="#f3a7b8" stroke-width="7" stroke-linecap="round"/>
+            <path d="M20 44Q60 16 100 44" fill="none" stroke="#ffcf70" stroke-width="7" stroke-linecap="round"/>
+            <path d="M32 44Q60 26 88 44" fill="none" stroke="#8ecae6" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
 
-  <!-- ===========================================
-       INTRO
-       =========================================== -->
-  <div class="intro reveal">
-    <blockquote>
-      &ldquo;彩虹色的恐龙、会飞的房子、<br>永远笑眯眯的太阳公公。&rdquo;
-    </blockquote>
-    <p class="attr">Tietie, age five</p>
-  </div>
+        <a class="hero-art" href="images/art_03.jpg" data-work="3">
+          <img
+            src="images/art_03.jpg"
+            width="1600"
+            height="2263"
+            alt="铁铁的第 3 张画"
+            fetchpriority="high"
+            decoding="async">
+          <span class="card-label" aria-hidden="true">第 3 张 · 点开看大图</span>
+        </a>
 
-<div class="hand-divider reveal">
-  <svg viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M10 10 Q30 4 50 10 Q70 16 90 10 Q110 4 130 10 Q150 16 170 10 Q185 6 190 10" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.4"/>
-  </svg>
-</div>
-
-  <!-- ===========================================
-       GALLERY — compact thumbnails
-       =========================================== -->
-  <div class="gallery-section">
-    <div class="section-head reveal">
-      <p class="num">Section 01</p>
-<div class="art-accent" style="margin-bottom:12px;"><img src="images/thumbs/thumb_03.jpg" alt=""></div>      <h2>The Collection</h2>
-      <p style="font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);margin-top:8px;font-weight:300;letter-spacing:0.04em;">
-        Click any work to view full size &amp; details
-      </p>
-    </div>
-
-    <div class="gallery reveal" id="gallery"></div>
-  </div>
-
-  <!-- ===========================================
-       COMING SOON
-       =========================================== -->
-  <div class="coming-section">
-    <div class="section-head reveal">
-      <p class="num">Section 02</p>
-      <h2>Forthcoming Works</h2>
-    </div>
-
-    <div class="coming-row reveal">
-      <div class="coming-card">
-        <span class="mark">+</span>
-        <span class="tag">New work in progress</span>
-      </div>
-      <div class="coming-card">
-        <span class="mark">+</span>
-        <span class="tag">More to come</span>
-      </div>
-      <div class="coming-card">
-        <span class="mark">+</span>
-        <span class="tag">Stay tuned</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===========================================
-       BIO
-       =========================================== -->
-<div class="rule reveal"></div>
-  <div class="bio-section">
-    <div class="bio-grid reveal">
-      <div class="bio-content">
-        <p class="eyebrow">About the Artist</p>
-                <p>
-          <strong>吕行</strong>（小名铁铁），2021 年出生于广州。
-          两岁起开始涂鸦，喜欢用水彩、蜡笔和彩铅记录她眼中的世界。
-          她的画里有会飞的房子、长翅膀的鱼、和永远笑着的太阳——
-          那是只有孩子才能看见的宇宙。
-        </p>
-        <div class="bio-pills">
-          <span>Watercolor</span>
-          <span>Crayon</span>
-          <span>Colored Pencil</span>
-          <span>Imagination</span>
+        <div class="hero-follow">
+          <blockquote class="quote">
+            <p>「彩虹色的恐龙、会飞的房子、永远笑眯眯的太阳公公。」</p>
+            <footer>铁铁，五岁</footer>
+          </blockquote>
+          <a class="btn" href="#gallery">看全部的画</a>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-
-
-</div><!-- /container -->
-
-  <!-- ===========================================
-       FOOTER — full-width white band
-       =========================================== -->
-  <div class="footer-section reveal">
-    <div class="container">
-      <footer class="footer">
-        <span class="footer-logo">Galerie Tietie</span>
-        <span class="footer-right">&copy; 2026 &mdash; All works by Jasmine Lü<br>Guangzhou</span>
-      </footer>
-    </div>
-  </div>
-
-<!-- ===========================================
-     LIGHTBOX — full image + description
-     =========================================== -->
-<div class="lightbox" id="lightbox">
-  <span class="close" id="lb-close">&times;</span>
-  <span class="nav prev" id="lb-prev">&#8249;</span>
-  <span class="nav next" id="lb-next">&#8250;</span>
-
-  <div class="lb-mat">
-    <img src="" alt="" id="lb-img">
-    <div class="lb-desc">
-      <div class="left">
-        <p class="plate-num" id="lb-plate"></p>
-        <p class="title" id="lb-title"></p>
-        <p class="medium" id="lb-medium"></p>
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <h2 id="gallery-title">全部的画</h2>
+        <p class="section-intro">一共 48 张。点开一张，可以看大图，也可以看上一张、下一张。从第 29 张起，是新送来的。</p>
+        <noscript>
+          <p class="noscript">点开一张画，可以看大图。看完后，用浏览器的返回键回到这里。</p>
+        </noscript>
+        <ul class="gallery">
+          <li>
+            <a class="card-link" href="images/art_01.jpg" data-work="1">
+              <img
+                src="images/thumbs/thumb_01.jpg"
+                srcset="images/thumbs/thumb_01.jpg 565w, images/art_01.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 1 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 1 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_02.jpg" data-work="2">
+              <img
+                src="images/thumbs/thumb_02.jpg"
+                srcset="images/thumbs/thumb_02.jpg 565w, images/art_02.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 2 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 2 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_03.jpg" data-work="3">
+              <img
+                src="images/thumbs/thumb_03.jpg"
+                srcset="images/thumbs/thumb_03.jpg 565w, images/art_03.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 3 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 3 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_04.jpg" data-work="4">
+              <img
+                src="images/thumbs/thumb_04.jpg"
+                srcset="images/thumbs/thumb_04.jpg 565w, images/art_04.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 4 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 4 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_05.jpg" data-work="5">
+              <img
+                src="images/thumbs/thumb_05.jpg"
+                srcset="images/thumbs/thumb_05.jpg 565w, images/art_05.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 5 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 5 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_06.jpg" data-work="6">
+              <img
+                src="images/thumbs/thumb_06.jpg"
+                srcset="images/thumbs/thumb_06.jpg 565w, images/art_06.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 6 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 6 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_07.jpg" data-work="7">
+              <img
+                src="images/thumbs/thumb_07.jpg"
+                srcset="images/thumbs/thumb_07.jpg 565w, images/art_07.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 7 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 7 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_08.jpg" data-work="8">
+              <img
+                src="images/thumbs/thumb_08.jpg"
+                srcset="images/thumbs/thumb_08.jpg 565w, images/art_08.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 8 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 8 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_09.jpg" data-work="9">
+              <img
+                src="images/thumbs/thumb_09.jpg"
+                srcset="images/thumbs/thumb_09.jpg 565w, images/art_09.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 9 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 9 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_10.jpg" data-work="10">
+              <img
+                src="images/thumbs/thumb_10.jpg"
+                srcset="images/thumbs/thumb_10.jpg 565w, images/art_10.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 10 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 10 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_11.jpg" data-work="11">
+              <img
+                src="images/thumbs/thumb_11.jpg"
+                srcset="images/thumbs/thumb_11.jpg 565w, images/art_11.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 11 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 11 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_12.jpg" data-work="12">
+              <img
+                src="images/thumbs/thumb_12.jpg"
+                srcset="images/thumbs/thumb_12.jpg 565w, images/art_12.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 12 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 12 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_13.jpg" data-work="13">
+              <img
+                src="images/thumbs/thumb_13.jpg"
+                srcset="images/thumbs/thumb_13.jpg 565w, images/art_13.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 13 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 13 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_14.jpg" data-work="14">
+              <img
+                src="images/thumbs/thumb_14.jpg"
+                srcset="images/thumbs/thumb_14.jpg 565w, images/art_14.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 14 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 14 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_15.jpg" data-work="15">
+              <img
+                src="images/thumbs/thumb_15.jpg"
+                srcset="images/thumbs/thumb_15.jpg 565w, images/art_15.jpg 1600w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1600"
+                height="2263"
+                alt="铁铁的第 15 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 15 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_16.jpg" data-work="16">
+              <img
+                src="images/thumbs/thumb_16.jpg"
+                srcset="images/thumbs/thumb_16.jpg 400w, images/art_16.jpg 1200w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1200"
+                height="848"
+                alt="铁铁的第 16 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 16 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_17.jpg" data-work="17">
+              <img
+                src="images/thumbs/thumb_17.jpg"
+                srcset="images/thumbs/thumb_17.jpg 400w, images/art_17.jpg 1200w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1200"
+                height="848"
+                alt="铁铁的第 17 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 17 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_18.jpg" data-work="18">
+              <img
+                src="images/thumbs/thumb_18.jpg"
+                srcset="images/thumbs/thumb_18.jpg 400w, images/art_18.jpg 1200w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1200"
+                height="866"
+                alt="铁铁的第 18 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 18 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_19.jpg" data-work="19">
+              <img
+                src="images/thumbs/thumb_19.jpg"
+                srcset="images/thumbs/thumb_19.jpg 400w, images/art_19.jpg 1200w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1200"
+                height="866"
+                alt="铁铁的第 19 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 19 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_20.jpg" data-work="20">
+              <img
+                src="images/thumbs/thumb_20.jpg"
+                srcset="images/thumbs/thumb_20.jpg 400w, images/art_20.jpg 1200w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1200"
+                height="848"
+                alt="铁铁的第 20 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 20 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_21.jpg" data-work="21">
+              <img
+                src="images/thumbs/thumb_21.jpg"
+                srcset="images/thumbs/thumb_21.jpg 400w, images/art_21.jpg 1200w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1200"
+                height="848"
+                alt="铁铁的第 21 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 21 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_22.jpg" data-work="22">
+              <img
+                src="images/thumbs/thumb_22.jpg"
+                srcset="images/thumbs/thumb_22.jpg 400w, images/art_22.jpg 848w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="848"
+                height="1200"
+                alt="铁铁的第 22 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 22 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_23.jpg" data-work="23">
+              <img
+                src="images/thumbs/thumb_23.jpg"
+                srcset="images/thumbs/thumb_23.jpg 400w, images/art_23.jpg 848w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="848"
+                height="1200"
+                alt="铁铁的第 23 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 23 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_24.jpg" data-work="24">
+              <img
+                src="images/thumbs/thumb_24.jpg"
+                srcset="images/thumbs/thumb_24.jpg 400w, images/art_24.jpg 848w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="848"
+                height="1200"
+                alt="铁铁的第 24 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 24 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_25.jpg" data-work="25">
+              <img
+                src="images/thumbs/thumb_25.jpg"
+                srcset="images/thumbs/thumb_25.jpg 400w, images/art_25.jpg 848w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="848"
+                height="1200"
+                alt="铁铁的第 25 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 25 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_26.jpg" data-work="26">
+              <img
+                src="images/thumbs/thumb_26.jpg"
+                srcset="images/thumbs/thumb_26.jpg 400w, images/art_26.jpg 1200w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="1200"
+                height="848"
+                alt="铁铁的第 26 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 26 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_27.jpg" data-work="27">
+              <img
+                src="images/thumbs/thumb_27.jpg"
+                srcset="images/thumbs/thumb_27.jpg 400w, images/art_27.jpg 849w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="849"
+                height="1200"
+                alt="铁铁的第 27 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 27 张</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/art_28.jpg" data-work="28">
+              <img
+                src="images/thumbs/thumb_28.jpg"
+                srcset="images/thumbs/thumb_28.jpg 400w, images/art_28.jpg 848w"
+                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
+                width="848"
+                height="1200"
+                alt="铁铁的第 28 张画"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 28 张</span>
+            </a>
+          </li>
+          <li class="series-note">从这里开始，是新送来的画。</li>
+          <li>
+            <a class="card-link" href="images/new/01-princess-crown.jpg" data-work="29" data-title="戴皇冠的公主" data-detail="纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。">
+              <img
+                src="images/new/01-princess-crown.jpg"
+                width="1040"
+                height="1582"
+                alt="铁铁的第 29 张，戴皇冠的公主"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 29 张<br>戴皇冠的公主</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/02-clay-creature.jpg" data-work="30" data-title="粉色小泥偶" data-detail="这是一个小泥塑。">
+              <img
+                src="images/new/02-clay-creature.jpg"
+                width="955"
+                height="732"
+                alt="铁铁的第 30 张，粉色小泥偶"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 30 张<br>粉色小泥偶</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/03-green-fairy-mom.jpg" data-work="31" data-title="绿色小仙女" data-detail="纸上写着「妈妈生日快乐 我爱你」。">
+              <img
+                src="images/new/03-green-fairy-mom.jpg"
+                width="1236"
+                height="1707"
+                alt="铁铁的第 31 张，绿色小仙女"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 31 张<br>绿色小仙女<span class="card-note">妈妈生日快乐 我爱你</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/04a-blue-hair-girl.jpg" data-work="32" data-title="蓝头发的女孩" data-detail="纸上写着日期 2026.8.7，下一行从「小铁的」写起。">
+              <img
+                src="images/new/04a-blue-hair-girl.jpg"
+                width="640"
+                height="1707"
+                alt="铁铁的第 32 张，蓝头发的女孩"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 32 张<br>蓝头发的女孩<span class="card-note">2026.8.7</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/04b-painted-balloon.jpg" data-work="33" data-title="画了画的气球" data-detail="透明气球上画了彩虹、蝴蝶和一个小人。">
+              <img
+                src="images/new/04b-painted-balloon.jpg"
+                width="624"
+                height="846"
+                alt="铁铁的第 33 张，画了画的气球"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 33 张<br>画了画的气球</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/04c-drawing-and-flamingo.jpg" data-work="34" data-title="小画和火烈鸟" data-detail="一张画，旁边是泥做的火烈鸟，放在一起。">
+              <img
+                src="images/new/04c-drawing-and-flamingo.jpg"
+                width="630"
+                height="673"
+                alt="铁铁的第 34 张，小画和火烈鸟"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 34 张<br>小画和火烈鸟</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/05-nine-cats.jpg" data-work="35" data-title="九只小猫" data-detail="一张纸上有九只小猫。">
+              <img
+                src="images/new/05-nine-cats.jpg"
+                width="1124"
+                height="1520"
+                alt="铁铁的第 35 张，九只小猫"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 35 张<br>九只小猫</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/06-peacock-bird.jpg" data-work="36" data-title="绿尾巴的鸟" data-detail="纸上的画。绿色的大尾巴，蓝色的身体。">
+              <img
+                src="images/new/06-peacock-bird.jpg"
+                width="960"
+                height="1190"
+                alt="铁铁的第 36 张，绿尾巴的鸟"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 36 张<br>绿尾巴的鸟</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/07-rainbow-character.jpg" data-work="37" data-title="彩虹下的小人" data-detail="纸上的画。小人站在大大的彩虹下面。">
+              <img
+                src="images/new/07-rainbow-character.jpg"
+                width="1276"
+                height="1062"
+                alt="铁铁的第 37 张，彩虹下的小人"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 37 张<br>彩虹下的小人</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/08-jasmine-bag.jpg" data-work="38" data-title="写着 Jasmine 的纸袋" data-detail="纸袋上写着 Jasmine，还画了穿紫裙子的公主、蝴蝶和草地。">
+              <img
+                src="images/new/08-jasmine-bag.jpg"
+                width="690"
+                height="840"
+                alt="铁铁的第 38 张，写着 Jasmine 的纸袋"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 38 张<br>写着 <span lang="en">Jasmine</span> 的纸袋</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/09-painted-shirt.jpg" data-work="39" data-title="画了花和树的白衣服" data-detail="白衣服上画了太阳、树、花、小鸟和蝴蝶。">
+              <img
+                src="images/new/09-painted-shirt.jpg"
+                width="1279"
+                height="1195"
+                alt="铁铁的第 39 张，画了花和树的白衣服"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 39 张<br>画了花和树的白衣服</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/10-dogs-house.jpg" data-work="40" data-title="小狗、房子和爱心" data-detail="纸上有小动物、房子、桌子、衣服，还有绿色爱心盒子。">
+              <img
+                src="images/new/10-dogs-house.jpg"
+                width="1281"
+                height="1136"
+                alt="铁铁的第 40 张，小狗、房子和爱心"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 40 张<br>小狗、房子和爱心</span>
+            </a>
+          </li>
+          <li class="series-note">黄色小人纸工。下面六张是同一套，每一张都留着。</li>
+          <li>
+            <a class="card-link" href="images/new/11-yellow-crafts.jpg" data-work="41" data-title="黄色小人纸工" data-detail="这一套纸工放在一起看。">
+              <img
+                src="images/new/11-yellow-crafts.jpg"
+                width="1105"
+                height="1530"
+                alt="铁铁的第 41 张，黄色小人纸工"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 41 张<br>黄色小人纸工</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/11a-yellow-set.jpg" data-work="42" data-title="好多黄色小人" data-detail="黄色小人纸工的一页。">
+              <img
+                src="images/new/11a-yellow-set.jpg"
+                width="678"
+                height="733"
+                alt="铁铁的第 42 张，好多黄色小人"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 42 张<br>好多黄色小人</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/11b-banana-moon.jpg" data-work="43" data-title="坐在黄月亮上" data-detail="黄色小人纸工的一页。">
+              <img
+                src="images/new/11b-banana-moon.jpg"
+                width="352"
+                height="490"
+                alt="铁铁的第 43 张，坐在黄月亮上"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 43 张<br>坐在黄月亮上</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/11c-star-hat.jpg" data-work="44" data-title="星星帽子的小人" data-detail="黄色小人纸工的一页。">
+              <img
+                src="images/new/11c-star-hat.jpg"
+                width="352"
+                height="471"
+                alt="铁铁的第 44 张，星星帽子的小人"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 44 张<br>星星帽子的小人</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/11d-bow-character.jpg" data-work="45" data-title="蝴蝶结小人" data-detail="黄色小人纸工的一页。">
+              <img
+                src="images/new/11d-bow-character.jpg"
+                width="624"
+                height="720"
+                alt="铁铁的第 45 张，蝴蝶结小人"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 45 张<br>蝴蝶结小人</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/11e-plus-card.jpg" data-work="46" data-title="画了加号的小卡片" data-detail="黄色小人纸工的一页。">
+              <img
+                src="images/new/11e-plus-card.jpg"
+                width="352"
+                height="481"
+                alt="铁铁的第 46 张，画了加号的小卡片"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 46 张<br>画了加号的小卡片</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/12-dress-up-dolls.jpg" data-work="47" data-title="好朋友一起换装盲袋" data-detail="纸娃娃换装，两个好朋友。">
+              <img
+                src="images/new/12-dress-up-dolls.jpg"
+                width="1274"
+                height="1611"
+                alt="铁铁的第 47 张，好朋友一起换装盲袋"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 47 张<br>好朋友一起换装盲袋</span>
+            </a>
+          </li>
+          <li>
+            <a class="card-link" href="images/new/13-flower-designs.jpg" data-work="48" data-title="大花和许多小花样" data-detail="纸上有一朵大大的蓝绿色花，还有很多小图案。">
+              <img
+                src="images/new/13-flower-designs.jpg"
+                width="960"
+                height="788"
+                alt="铁铁的第 48 张，大花和许多小花样"
+                loading="lazy"
+                decoding="async">
+              <span class="card-label" aria-hidden="true">第 48 张<br>大花和许多小花样</span>
+            </a>
+          </li>
+        </ul>
       </div>
-      <div class="right">
-        <p class="note" id="lb-note"></p>
+    </section>
+
+    <section class="section" aria-labelledby="soon-title">
+      <div class="wrap">
+        <h2 id="soon-title">还会再画</h2>
+        <div class="note-card">
+          <svg class="crayon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M18 8h12v22H18z" fill="#f0997a" stroke="#4a3426" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M18 30h12l-6 11z" fill="#ffd7bf" stroke="#4a3426" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M18 14h12" stroke="#4a3426" stroke-width="2.4"/>
+          </svg>
+          <div>
+            <p class="note-title">铁铁还在画。</p>
+            <p>以后还会有新的画，下次再来看呀。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">认识铁铁</h2>
+        <div class="about-card">
+          <p>铁铁的大名是吕行，也叫 <span lang="en">Tietie Jasmine Lü</span>。</p>
+          <p>她 2021 年出生在广州。</p>
+          <p>从两岁起，铁铁就开始画画。</p>
+          <p>她喜欢用水彩、蜡笔和彩铅画画。</p>
+          <p>画里有会飞的房子、长翅膀的鱼，还有永远笑眯眯的太阳公公。</p>
+          <ul class="chips" aria-label="画画用的工具">
+            <li>水彩</li>
+            <li>蜡笔</li>
+            <li>彩铅</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>铁铁的画</strong></p>
+      <p>吕行 · 广州</p>
+      <p>这些画都是铁铁画的。</p>
+      <p>© 2026 吕行（铁铁）</p>
+      <p><a href="#top">回到最上面</a></p>
+    </div>
+  </footer>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-count viewer-total" hidden>
+    <div class="viewer-top">
+      <button class="btn" type="button" id="viewer-back">返回</button>
+      <div class="viewer-count-block">
+        <p class="viewer-count" id="viewer-count">第 1 张</p>
+        <p class="viewer-total" id="viewer-total">一共 48 张</p>
       </div>
     </div>
+    <div class="viewer-stage">
+      <div class="viewer-frame">
+        <img id="viewer-img" alt="" width="1600" height="2263">
+      </div>
+    </div>
+    <div class="viewer-caption">
+      <p class="viewer-title" id="viewer-title" hidden></p>
+      <p class="viewer-detail" id="viewer-detail">铁铁画的，画在纸上</p>
+      <p class="viewer-error" id="viewer-error" hidden>这张画没有加载出来。可以看上一张或下一张。</p>
+    </div>
+    <div class="viewer-nav">
+      <button class="btn" type="button" id="viewer-prev"><span aria-hidden="true">← </span>上一张</button>
+      <button class="btn" type="button" id="viewer-next">下一张<span aria-hidden="true"> →</span></button>
+    </div>
+    <p class="visually-hidden" id="viewer-live" aria-live="polite"></p>
   </div>
 
-  <div class="lb-counter" id="lb-counter"></div>
-</div>
-
-<!-- ===========================================
-     SCRIPTS
-     =========================================== -->
-<script>
-// ===========================================
-// ARTWORKS DATA
-// To add: append entry with thumb, full, title, medium, note
-// ===========================================
-const artworks = [];
-const titles = [
-  "无题", "彩虹色的梦", "我的家", "太阳公公", "会飞的房子",
-  "花园里", "小动物", "快乐的云朵", "大海", "星空",
-  "公主与城堡", "春天来了", "恐龙世界", "气球飞走了", "妈妈和我",
-  "彩色派对", "我的幼儿园", "小雨滴", "蓝色蝴蝶", "爸爸和我",
-  "树上的小鸟", "海底世界", "向日葵", "下雪天", "粉色的梦",
-  "风中的蒲公英", "月光下", "花裙子"
-];
-const mediums = [
-  "Watercolor on paper", "Crayon on paper", "Colored pencil on paper",
-  "Watercolor & crayon on paper", "Mixed media on paper"
-];
-const notes = [
-  "铁铁说：这是她最喜欢的一张。",
-  "画了很多颜色，每一笔都很认真。",
-  "家里的每个人都在这幅画里。",
-  "太阳永远在笑。",
-  "房子长出了翅膀。",
-  "",
-  "她想养一只小狗。",
-  "",
-  "那次去海边之后画的。",
-  "",
-  "",
-  "",
-  "恐龙比房子还大！",
-  "",
-  "妈妈永远是最漂亮的。",
-  "铁铁说：好多颜色在一起跳舞。",
-  "铁铁说：这是她的幼儿园，有滑滑梯。",
-  "画得很快，说雨滴在排队。",
-  "一只很大的蓝色蝴蝶，翅膀上有花纹。",
-  "爸爸牵着她的手，两个人都笑着。",
-  "铁铁说：小鸟在唱歌。",
-  "好多鱼，还有海草和海星。",
-  "一朵很大很大的向日葵，比太阳还高。",
-  "白色的点点是雪花，她等不及要堆雪人。",
-  "全部都是粉色，她说这是公主的颜色。",
-  "蒲公英飞起来的时候，她追着跑了好远。",
-  "一轮弯弯的月亮，下面有一只小兔子。",
-  "一条有很多花朵的裙子，她说想穿去跳舞。"
-];
-
-for (let i = 1; i <= 28; i++) {
-  artworks.push({
-    thumb: `images/thumbs/thumb_${String(i).padStart(2,'0')}.jpg`,
-    full:  `images/art_${String(i).padStart(2,'0')}.jpg`,
-    title: titles[i-1] || "无题",
-    medium: mediums[i % mediums.length],
-    note: notes[i-1] || "",
-  });
-}
-
-// ===========================================
-// RENDER GALLERY — compact 4-col grid
-// ===========================================
-const gallery = document.getElementById('gallery');
-artworks.forEach((art, i) => {
-  const item = document.createElement('div');
-  item.className = 'gi';
-  item.style.transitionDelay = `${i * 0.03}s`;
-  item.innerHTML = `
-    <div class="mat">
-      <span class="index">${String(i+1).padStart(2,'0')}</span>
-      <img src="${art.thumb}" alt="Plate ${String(i+1).padStart(2,'0')} — ${art.title}" loading="lazy">
-    </div>
-    <div class="caption">
-      <p class="cap-title">${art.title}</p>
-      <p class="cap-medium">${art.medium}</p>
-      ${art.note ? `<p class="cap-note">${art.note}</p>` : ""}
-    </div>
-  `;
-  item.addEventListener('click', (e) => { if (document.body.classList.contains('edit-mode') && e.target.closest('.caption')) return; openLightbox(i); });
-  gallery.appendChild(item);
-});
-
-// ===========================================
-// SCROLL REVEAL
-// ===========================================
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    if (entry.target.id === 'gallery') {
-      Array.from(entry.target.children).forEach((child, i) => {
-        setTimeout(() => {
-          child.style.opacity = '1';
-          child.style.transform = 'translateY(0)';
-        }, i * 50);
-      });
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
-    entry.target.classList.add('visible');
-    observer.unobserve(entry.target);
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+  </style>
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  <script>
+    (function () {
+      var viewer = document.getElementById("viewer");
+      var viewerImg = document.getElementById("viewer-img");
+      var viewerCount = document.getElementById("viewer-count");
+      var viewerTitle = document.getElementById("viewer-title");
+      var viewerDetail = document.getElementById("viewer-detail");
+      var viewerLive = document.getElementById("viewer-live");
+      var viewerError = document.getElementById("viewer-error");
+      var TOTAL = document.querySelectorAll(".gallery a[data-work]").length;
+      var current = 1;
+      var lastFocus = null;
 
-// Init gallery items hidden
-const gs = document.createElement('style');
-gs.textContent = `
-  .gi {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-`;
-document.head.appendChild(gs);
+      document.getElementById("viewer-total").textContent = "一共 " + TOTAL + " 张";
 
-// ===========================================
-// LIGHTBOX
-// ===========================================
-const lb = document.getElementById('lightbox');
-const lbImg = document.getElementById('lb-img');
-const lbPlate = document.getElementById('lb-plate');
-const lbTitle = document.getElementById('lb-title');
-const lbMedium = document.getElementById('lb-medium');
-const lbNote = document.getElementById('lb-note');
-const lbCounter = document.getElementById('lb-counter');
-let currentIdx = 0;
+      function galleryLink(n) {
+        return document.querySelector('.gallery a[data-work="' + n + '"]');
+      }
 
-function openLightbox(idx) {
-  currentIdx = idx;
-  updateLightbox();
-  lb.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
+      function show(n) {
+        current = n;
+        var link = galleryLink(n);
+        var thumb = link.querySelector("img");
+        var title = link.getAttribute("data-title") || "";
+        var detail = link.getAttribute("data-detail") || "铁铁画的，画在纸上";
+        viewerError.hidden = true;
+        viewerImg.width = thumb.getAttribute("width");
+        viewerImg.height = thumb.getAttribute("height");
+        viewerImg.alt = thumb.getAttribute("alt") || ("铁铁的第 " + n + " 张");
+        viewerImg.src = link.getAttribute("href");
+        viewerCount.textContent = "第 " + n + " 张";
+        viewerTitle.hidden = !title;
+        viewerTitle.textContent = title;
+        viewerDetail.textContent = detail;
+        viewerLive.textContent = "第 " + n + " 张，一共 " + TOTAL + " 张。" + (title ? title + "。" : "") + detail;
+        [n === 1 ? TOTAL : n - 1, n === TOTAL ? 1 : n + 1].forEach(function (i) {
+          var neighbor = galleryLink(i);
+          if (!neighbor) return;
+          var preload = new Image();
+          preload.src = neighbor.getAttribute("href");
+        });
+      }
 
-function closeLightbox() {
-  lb.classList.remove('active');
-  document.body.style.overflow = '';
-}
+      function openViewer() {
+        if (!viewer.hidden) return;
+        lastFocus = document.activeElement;
+        viewer.hidden = false;
+        document.body.classList.add("viewer-open");
+        document.getElementById("viewer-back").focus();
+      }
 
-function updateLightbox() {
-  const art = artworks[currentIdx];
-  lbImg.src = art.full;
-  lbPlate.textContent = `Plate ${String(currentIdx + 1).padStart(2,'0')}`;
-  lbTitle.textContent = art.title;
-  lbMedium.textContent = art.medium;
-  lbNote.textContent = art.note;
-  lbCounter.textContent = `${String(currentIdx + 1).padStart(2,'0')} / ${artworks.length}`;
-}
+      function openWork(n) {
+        if (n < 1 || n > TOTAL) return;
+        show(n);
+        var url = "#work-" + n;
+        var landed = location.hash === url && !(history.state && history.state.viewer);
+        openViewer();
+        if (landed) {
+          history.replaceState({ viewer: false }, "", location.pathname + location.search);
+          history.pushState({ viewer: true, work: n }, "", url);
+        } else if (location.hash !== url) {
+          history.pushState({ viewer: true, work: n }, "", url);
+        }
+      }
 
-function prevArt() {
-  currentIdx = (currentIdx - 1 + artworks.length) % artworks.length;
-  updateLightbox();
-}
+      function step(delta) {
+        var n = current + delta;
+        if (n < 1) n = TOTAL;
+        if (n > TOTAL) n = 1;
+        show(n);
+        history.replaceState({ viewer: true, work: n }, "", "#work-" + n);
+      }
 
-function nextArt() {
-  currentIdx = (currentIdx + 1) % artworks.length;
-  updateLightbox();
-}
+      function closeWork(fromPop) {
+        if (viewer.hidden) return;
+        viewer.hidden = true;
+        document.body.classList.remove("viewer-open");
+        var focusTarget = lastFocus;
+        lastFocus = null;
+        if (!fromPop && location.hash.indexOf("#work-") === 0) {
+          history.back();
+        }
+        if (focusTarget && typeof focusTarget.focus === "function") focusTarget.focus();
+      }
 
-document.getElementById('lb-close').addEventListener('click', closeLightbox);
-document.getElementById('lb-prev').addEventListener('click', prevArt);
-document.getElementById('lb-next').addEventListener('click', nextArt);
-lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-document.addEventListener('keydown', e => {
-  if (!lb.classList.contains('active')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') prevArt();
-  if (e.key === 'ArrowRight') nextArt();
-});
+      function syncFromHash() {
+        var match = location.hash.match(/^#work-(\d+)$/);
+        if (match) {
+          var n = Number(match[1]);
+          if (n >= 1 && n <= TOTAL) {
+            show(n);
+            var landed = !(history.state && history.state.viewer);
+            openViewer();
+            if (landed) {
+              history.replaceState({ viewer: false }, "", location.pathname + location.search);
+              history.pushState({ viewer: true, work: n }, "", "#work-" + n);
+            }
+            return;
+          }
+        }
+        closeWork(true);
+      }
 
-// ===========================================
-// EDIT MODE — inline editing with image view
-// ===========================================
-const editToggle = document.getElementById("editToggle");
-const editActions = document.getElementById("editActions");
-const btnExport = document.getElementById("btnExport");
-const btnReset = document.getElementById("btnReset");
-const toast = document.getElementById("toast");
-let editMode = false;
-
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => toast.classList.remove("show"), 2000);
-}
-
-function enterEditMode() {
-  editMode = true;
-  document.body.classList.add("edit-mode");
-  editToggle.classList.add("active");
-  editToggle.innerHTML = "\2714";
-  // Make all caption fields editable
-  document.querySelectorAll(".cap-title, .cap-medium, .cap-note").forEach(el => {
-    el.setAttribute("contenteditable", "true");
-  });
-  showToast("Edit mode ON \2014 click any text to edit");
-}
-
-function exitEditMode(silent) {
-  editMode = false;
-  document.body.classList.remove("edit-mode");
-  editToggle.classList.remove("active");
-  editToggle.innerHTML = "\270E";
-  document.querySelectorAll("[contenteditable]").forEach(el => {
-    el.removeAttribute("contenteditable");
-  });
-  if (!silent) showToast("Edit mode OFF");
-}
-
-editToggle.addEventListener("click", () => {
-  editMode ? exitEditMode() : enterEditMode();
-});
-
-// Keyboard shortcut: E to toggle edit mode
-document.addEventListener("keydown", (e) => {
-  if (e.key === "e" && !e.target.hasAttribute("contenteditable") && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    editMode ? exitEditMode() : enterEditMode();
-  }
-});
-
-// Export: download updated HTML
-btnExport.addEventListener("click", () => {
-  exitEditMode(true);
-  // Strip edit UI from export
-  editToggle.remove();
-  editActions.remove();
-  toast.remove();
-  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  const blob = new Blob([html], { type: "text/html" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Galerie_Tietie.html";
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast("Saved! \u2714");
-  // Restore edit UI
-  location.reload();
-});
-
-// Reset: reload original file
-btnReset.addEventListener("click", () => {
-  if (confirm("Discard all edits and reload original file?")) {
-    location.reload();
-  }
-});
-
-// Auto-save to localStorage on each edit
-document.addEventListener("input", (e) => {
-  if (!editMode || !e.target.hasAttribute("contenteditable")) return;
-  // Debounced save
-  clearTimeout(window._saveTimeout);
-  window._saveTimeout = setTimeout(() => {
-    const data = [];
-    document.querySelectorAll(".gi").forEach((gi, i) => {
-      data.push({
-        title: gi.querySelector(".cap-title")?.textContent || "",
-        medium: gi.querySelector(".cap-medium")?.textContent || "",
-        note: gi.querySelector(".cap-note")?.textContent || "",
+      document.querySelectorAll("[data-work]").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          openWork(Number(link.getAttribute("data-work")));
+        });
       });
-    });
-    try {
-      localStorage.setItem("tietie-edits", JSON.stringify(data));
-    } catch(e) {}
-  }, 500);
-});
 
-// Restore edits from localStorage on load
-(function restoreEdits() {
-  try {
-    const saved = localStorage.getItem("tietie-edits");
-    if (!saved) return;
-    const data = JSON.parse(saved);
-    document.querySelectorAll(".gi").forEach((gi, i) => {
-      if (!data[i]) return;
-      const t = gi.querySelector(".cap-title");
-      const m = gi.querySelector(".cap-medium");
-      const n = gi.querySelector(".cap-note");
-      if (t && data[i].title) t.textContent = data[i].title;
-      if (m && data[i].medium) m.textContent = data[i].medium;
-      if (n && data[i].note) { n.textContent = data[i].note; n.style.display = "block"; }
-      else if (n && !data[i].note) { n.style.display = "none"; }
-    });
-  } catch(e) {}
-})();
+      document.getElementById("viewer-back").addEventListener("click", function () { closeWork(false); });
+      document.getElementById("viewer-prev").addEventListener("click", function () { step(-1); });
+      document.getElementById("viewer-next").addEventListener("click", function () { step(1); });
 
-</script></body>
+      viewerImg.addEventListener("error", function () { viewerError.hidden = false; });
+      viewerImg.addEventListener("load", function () { viewerError.hidden = true; });
+
+      document.addEventListener("keydown", function (event) {
+        if (viewer.hidden) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeWork(false);
+          return;
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          step(-1);
+          return;
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          step(1);
+          return;
+        }
+        if (event.key !== "Tab") return;
+        var items = Array.prototype.slice.call(viewer.querySelectorAll("button"));
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      var touchStartX = 0;
+      var touchStartY = 0;
+      viewer.addEventListener("touchstart", function (event) {
+        if (event.target.closest("button")) return;
+        touchStartX = event.changedTouches[0].clientX;
+        touchStartY = event.changedTouches[0].clientY;
+      }, { passive: true });
+
+      viewer.addEventListener("touchend", function (event) {
+        if (event.target.closest("button")) return;
+        var dx = event.changedTouches[0].clientX - touchStartX;
+        var dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+        step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      window.addEventListener("popstate", syncFromHash);
+      window.addEventListener("hashchange", syncFromHash);
+
+      if (/^#work-\d+$/.test(location.hash)) syncFromHash();
+    }());
+  </script>
+</body>
 </html>
