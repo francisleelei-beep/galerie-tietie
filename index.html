@@ -416,19 +416,18 @@
     .viewer-total { margin: 0; color: var(--ink-soft); font-size: 1rem; }
 
     .viewer-stage {
+      position: relative;
       flex: 1 1 auto;
       min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .viewer-frame {
-      max-width: 100%;
-      max-height: 100%;
-      padding: 10px;
-      background: #fff;
-      box-shadow: 0 12px 36px var(--shadow);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
     }
 
     .viewer-frame img {
@@ -436,10 +435,10 @@
       width: auto;
       height: auto;
       max-width: 100%;
-      max-height: calc(100dvh - 230px);
-      max-height: calc(100vh - 230px);
+      max-height: 100%;
       object-fit: contain;
       background: #fff;
+      box-shadow: 0 12px 36px var(--shadow);
     }
 
     .viewer-caption { text-align: center; }
@@ -501,13 +500,8 @@
         align-self: start;
       }
       .viewer-nav .btn { min-height: 48px; }
-      .viewer-stage { grid-area: stage; min-height: 0; height: 100%; }
+      .viewer-stage { grid-area: stage; min-height: 0; align-self: stretch; }
       .viewer-caption { grid-area: caption; align-self: end; }
-      .viewer-frame { width: 100%; height: 100%; }
-      .viewer-frame img {
-        max-width: 100%;
-        max-height: 100%;
-      }
     }
 
     @media (min-width: 720px) {
@@ -531,14 +525,6 @@
       .hero-intro { grid-area: intro; }
       .hero-follow { grid-area: follow; align-self: start; }
       .hero-art { grid-area: art; }
-      .viewer-frame img {
-        max-height: calc(100dvh - 210px);
-        max-height: calc(100vh - 210px);
-      }
-    }
-
-    @media (max-height: 520px) {
-      .viewer-frame img { max-height: 100%; }
     }
 
     @media (max-width: 380px) {
