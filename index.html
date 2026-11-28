@@ -59,8 +59,8 @@
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(243, 239, 230, 0.94);
+      z-index: 30;
+      background: rgba(243, 239, 230, 0.98);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -74,15 +74,15 @@
     .brand {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: 1.05rem;
-      letter-spacing: 0.12em;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
       color: inherit;
       text-decoration: none;
       min-height: 48px;
       display: inline-flex;
       align-items: center;
     }
-    .nav { display: flex; gap: 4px; }
+    .nav { display: flex; gap: 2px; }
     .nav a {
       color: inherit;
       text-decoration: none;
@@ -90,8 +90,8 @@
       padding: 0 12px;
       display: inline-flex;
       align-items: center;
-      letter-spacing: 0.14em;
-      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      font-size: 1rem;
     }
     .nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
@@ -99,27 +99,28 @@
     .view.is-active { display: block; }
 
     .kicker {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-size: 0.78rem;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.18em;
       color: var(--muted);
     }
-    h1, h2, .wall-title, .viewer-heading, .enter {
+    .room .kicker { display: none; }
+    h1, h2, .wall-title, .viewer-heading, .enter, .room-name {
       font-family: var(--serif);
       font-weight: 500;
     }
     h1 {
       margin: 0;
-      font-size: clamp(2.6rem, 6.4vw, 4.4rem);
-      line-height: 1.18;
-      letter-spacing: 0.06em;
+      font-size: clamp(2.45rem, 5.4vw, 3.8rem);
+      line-height: 1.22;
+      letter-spacing: 0.01em;
       font-weight: 500;
     }
     h2 {
       margin: 0;
-      font-size: clamp(1.8rem, 3vw, 2.35rem);
-      line-height: 1.25;
-      letter-spacing: 0.08em;
+      font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+      line-height: 1.3;
+      letter-spacing: 0.02em;
       font-weight: 500;
     }
     .rule {
@@ -163,10 +164,10 @@
       display: inline-flex;
       align-items: center;
       min-height: 56px;
-      margin-top: 8px;
+      margin-top: 6px;
       color: inherit;
       font-size: 1.2rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.04em;
       text-decoration: none;
       border-bottom: 1px solid var(--ink);
     }
@@ -179,17 +180,21 @@
 
     .entrance { padding: 28px 0 36px; }
     .feature {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: fit-content;
+      max-width: 100%;
       color: inherit;
       text-decoration: none;
-      margin-top: 36px;
+      margin-top: 32px;
     }
     .mat {
       display: inline-block;
       max-width: 100%;
-      padding: 12px;
+      padding: 14px;
       background: #fff;
-      box-shadow: 0 12px 32px rgba(70, 52, 28, 0.07);
+      box-shadow: 0 14px 36px rgba(70, 52, 28, 0.07);
     }
     .mat img {
       display: block;
@@ -202,38 +207,40 @@
     .feature .mat img { max-height: min(46vh, 520px); }
     .wall-label, .feature-label {
       display: grid;
-      gap: 2px;
-      margin-top: 14px;
+      gap: 3px;
+      width: 100%;
+      margin-top: 12px;
       text-align: left;
     }
     .wall-num, .viewer-index {
       margin: 0;
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
     .wall-title {
-      font-size: 1.2rem;
-      line-height: 1.45;
+      font-size: 1.12rem;
+      line-height: 1.4;
     }
     .wall-note {
       color: var(--muted);
       font-size: 0.95rem;
-      line-height: 1.65;
+      line-height: 1.6;
       display: -webkit-box;
       -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       overflow: hidden;
     }
-    .feature-label { max-width: 22em; }
+    .feature-label { max-width: none; }
     .feature-label .wall-note {
       display: block;
       -webkit-line-clamp: unset;
       overflow: visible;
     }
 
-    .room { padding: 28px 0 96px; }
+    .room { padding: 32px 0 104px; }
+    .room-head, .entrance, .about, h1, h2 { scroll-margin-top: 80px; }
     .room-head { max-width: 36em; }
     .room-lead {
       margin: 14px 0 0;
@@ -264,19 +271,24 @@
     }
     .hang .mat {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
       width: 100%;
+      min-height: 0;
+      padding: 14px;
+      background: #fff;
+      box-shadow: 0 14px 36px rgba(70, 52, 28, 0.07);
+    }
+    .hang .mat img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 44vh;
       padding: 0;
       background: transparent;
       box-shadow: none;
     }
-    .hang .mat img {
-      padding: 10px;
-      background: #fff;
-      box-shadow: 0 12px 32px rgba(70, 52, 28, 0.07);
-    }
-    .plate .wall-label { width: min(280px, 100%); }
+    .plate .wall-label { width: 100%; }
     .more {
       margin: 48px 0 0;
       max-width: 28em;
@@ -306,24 +318,27 @@
     .room-nav[hidden] { display: none; }
     .room-nav button {
       justify-self: center;
-      min-width: 112px;
-      min-height: 56px;
-      padding: 0 8px;
+      min-width: 104px;
+      min-height: 60px;
+      padding: 0 10px;
       border: 0;
       background: transparent;
       color: var(--ink);
       font-family: var(--serif);
       font-size: 1.08rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.02em;
       cursor: pointer;
     }
     .room-nav button:first-child { justify-self: start; }
     .room-nav button:last-child { justify-self: end; }
     .room-nav button:disabled { visibility: hidden; }
     .room-nav button:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .room-where { text-align: center; line-height: 1.25; }
+    .room-name { margin: 0; font-size: 1.02rem; letter-spacing: 0.04em; }
     .room-count {
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
+      margin: 2px 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
@@ -364,9 +379,11 @@
       text-align: left;
     }
     .viewer-heading {
-      margin: 2px 0 0;
-      font-size: 1.45rem;
-      letter-spacing: 0.04em;
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 1.5rem;
+      letter-spacing: 0;
       line-height: 1.35;
     }
     .viewer-note {
@@ -383,13 +400,13 @@
       border-top: 1px solid var(--line);
     }
     .viewer-nav button {
-      min-height: 60px;
+      min-height: 62px;
       border: 0;
       background: transparent;
       color: var(--ink);
       font-family: var(--serif);
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
       cursor: pointer;
     }
     .viewer-nav button + button { box-shadow: inset 1px 0 0 var(--line); }
@@ -409,29 +426,32 @@
     }
 
     @media (min-width: 760px) {
-      .wrap { width: min(1120px, calc(100% - 80px)); }
-      .hang .mat { min-height: 260px; }
-      .mat img { max-height: 260px; }
+      .wrap { width: min(1080px, calc(100% - 88px)); }
+      .hang .mat { min-height: 280px; padding: 16px; }
+      .hang .mat img { max-height: 248px; }
       .feature .mat img { max-height: min(62vh, 560px); }
-      .wall { grid-template-columns: 1fr 1fr; gap: 40px 36px; }
+      .wall { grid-template-columns: 1fr 1fr; gap: 44px 36px; }
       .room-six .wall { grid-template-columns: 1fr 1fr 1fr; }
-      .room-six .mat img { max-height: 220px; }
+      .room-six .hang .mat { min-height: 220px; }
+      .room-six .mat img { max-height: 190px; }
       .room-pair .wall { grid-template-columns: 1fr 1fr; }
-      .room-pair .mat img { max-height: 420px; }
-      .plate .wall-label { width: 100%; }
+      .room-pair .hang .mat { min-height: 420px; }
+      .room-pair .mat img { max-height: 380px; }
       .viewer-label { padding-left: 28px; padding-right: 28px; }
     }
 
     @media (min-width: 1100px) {
-      .wall { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px 28px; }
-      .hang .mat { min-height: 340px; }
-      .mat img { max-height: 320px; }
-      .room-six .wall { grid-template-columns: repeat(6, 1fr); gap: 24px 16px; }
-      .room-six .hang .mat { min-height: 210px; }
-      .room-six .mat img { max-height: 200px; }
-      .room-six .wall-title { font-size: 1.02rem; }
-      .room-pair .wall { grid-template-columns: 1fr 1fr; max-width: 880px; }
-      .room-pair .hang .mat { min-height: 440px; }
+      .wrap { width: min(1160px, calc(100% - 112px)); }
+      .wall { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px 22px; }
+      .hang .mat { min-height: 292px; padding: 14px; }
+      .hang .mat img { max-height: 264px; }
+      .room-six .wall { grid-template-columns: repeat(6, 1fr); gap: 22px 14px; }
+      .room-six .hang .mat { min-height: 196px; padding: 10px; }
+      .room-six .mat img { max-height: 176px; }
+      .room-six .wall-title { font-size: 0.98rem; }
+      .room-six .wall-note { font-size: 0.82rem; }
+      .room-pair .wall { grid-template-columns: 1fr 1fr; gap: 48px 40px; max-width: 920px; }
+      .room-pair .hang .mat { min-height: 460px; padding: 18px; }
       .room-pair .mat img { max-height: 420px; }
     }
 
@@ -453,6 +473,13 @@
         grid-area: feature;
         margin-top: 0;
         justify-self: end;
+        width: min(100%, 420px);
+      }
+      .feature .mat {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
       }
       .feature .mat img {
         max-height: calc(100dvh - 300px);
@@ -1650,7 +1677,10 @@
 
   <nav class="room-nav" id="room-nav" aria-label="展厅" hidden>
     <button type="button" id="room-prev">上一展厅</button>
-    <p class="room-count" id="room-count">1 / 12</p>
+    <div class="room-where">
+      <p class="room-name" id="room-name">展厅一</p>
+      <p class="room-count" id="room-count">1 / 12</p>
+    </div>
     <button type="button" id="room-next">下一展厅</button>
   </nav>
   <p class="visually-hidden" id="room-live" aria-live="polite"></p>
@@ -1687,6 +1717,7 @@
       var roomNav = document.getElementById("room-nav");
       var roomPrev = document.getElementById("room-prev");
       var roomNext = document.getElementById("room-next");
+      var roomName = document.getElementById("room-name");
       var roomCount = document.getElementById("room-count");
       var roomLive = document.getElementById("room-live");
       var TOTAL = document.querySelectorAll(".wall a[data-work]").length;
@@ -1717,6 +1748,7 @@
           roomNext.disabled = currentRoom >= ROOMS;
           roomCount.textContent = currentRoom + " / " + ROOMS;
           var title = document.getElementById(id + "-title");
+          if (roomName && title) roomName.textContent = title.textContent;
           var lead = title && title.parentElement.querySelector(".room-lead");
           roomLive.textContent = (title ? title.textContent : "") + "。" + (lead ? lead.textContent : "");
         }
