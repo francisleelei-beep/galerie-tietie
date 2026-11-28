@@ -3,56 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff6ea">
-  <meta name="description" content="铁铁（吕行）的画。2021 年出生在广州，从两岁起用水彩、蜡笔和彩铅画画。">
-  <title>铁铁的画</title>
+  <meta name="theme-color" content="#f3eee6">
+  <meta name="description" content="铁铁的画展。吕行，小名铁铁，2021 年出生在广州。欢迎跟家人一起来看。">
+  <title>铁铁的画展</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #4a3426;
-      --ink-soft: #6b5344;
-      --paper: #fff6ea;
-      --card: #fffdf9;
-      --line: #f3d7c3;
-      --sun: #ffcf70;
-      --sun-deep: #e0b15a;
-      --focus: #4a3426;
-      --shadow: rgba(120, 72, 40, 0.1);
-      --font: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+      --wall: #f3eee6;
+      --wall-deep: #e7e0d4;
+      --paper: #fbf8f2;
+      --ink: #2a241c;
+      --ink-soft: #5e564c;
+      --line: rgba(42, 36, 28, 0.18);
+      --shadow: rgba(62, 44, 24, 0.1);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       color: var(--ink);
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(880px 460px at -8% -10%, #ffe4c2 0%, transparent 62%),
-        radial-gradient(680px 400px at 108% -4%, #ffd8d1 0%, transparent 58%),
-        radial-gradient(760px 480px at 90% 100%, #e4f6ea 0%, transparent 52%);
-      font-family: var(--font);
+      background: var(--wall);
+      font-family: var(--sans);
       font-size: 1.125rem;
       line-height: 1.7;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
     }
-
     body.viewer-open { overflow: hidden; }
-
     img { max-width: 100%; height: auto; }
-
-    ::selection { background: var(--sun); color: var(--ink); }
-
+    ::selection { background: #e4d3b8; color: var(--ink); }
     :focus { outline: none; }
-    :focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 3px;
-    }
-
-    .btn, .nav a, .card-link, .hero-art, .brand { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .btn, .nav a, .hang-link, .enter, .brand { touch-action: manipulation; }
 
     .skip {
       position: absolute;
@@ -60,15 +48,14 @@
       top: 8px;
       z-index: 40;
       padding: 10px 16px;
-      background: #fff;
+      background: var(--paper);
       color: var(--ink);
-      border-radius: 999px;
-      transform: translateY(-150%);
+      transform: translateY(-160%);
     }
     .skip:focus { transform: none; }
 
     .wrap {
-      width: min(1080px, calc(100% - 32px));
+      width: min(1120px, calc(100% - 40px));
       margin-inline: auto;
     }
 
@@ -76,351 +63,220 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(255, 246, 234, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(243, 215, 195, 0.9);
+      background: rgba(243, 238, 230, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-
     .header-inner {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 16px;
-      min-height: 68px;
-      padding: 8px 0;
+      gap: 16px;
+      min-height: 64px;
     }
-
     .brand {
+      color: inherit;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 48px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      min-height: 48px;
-      color: inherit;
-      font-size: 1.35rem;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: 0;
     }
-
-    .sun { display: block; flex: none; }
-    .sun-sm { width: 36px; height: 36px; }
-    .sun-lg { width: 72px; height: 72px; }
-
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
-
+    .nav { display: flex; gap: 4px; }
     .nav a {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       min-height: 48px;
-      padding: 0 16px;
-      border: 2px solid var(--line);
-      border-radius: 999px;
-      background: #fff;
+      padding: 0 12px;
       color: inherit;
-      font-weight: 700;
       text-decoration: none;
-    }
-
-    .nav a:active { background: #fff3df; }
-
-    main { padding-bottom: 28px; }
-
-    .hero { padding: 28px 0 12px; }
-
-    .hero-grid { display: grid; gap: 22px; }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    h1, h2, .quote p, .card-label, .viewer-count {
-      font-weight: 700;
-      letter-spacing: 0;
-      line-height: 1.25;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2.5rem, 8vw, 4.25rem);
-    }
-
-    .en {
-      margin: 4px 0 0;
-      color: var(--ink-soft);
       font-size: 1.05rem;
     }
+    .nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
+    .entrance-grid {
+      display: grid;
+      gap: 36px;
+      align-items: center;
+      padding: 36px 0 28px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      color: var(--ink-soft);
+    }
+    h1, h2, h3, .wall-title, .viewer-heading, .enter, .quote p {
+      font-family: var(--serif);
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 4.8rem);
+      line-height: 1.12;
+      font-weight: 600;
+    }
+    .rule {
+      width: 48px;
+      height: 1px;
+      margin: 18px 0 0;
+      background: #8d6b4a;
+      border: 0;
+    }
     .hello {
       margin: 18px 0 0;
-      font-size: clamp(1.35rem, 3vw, 1.7rem);
-      font-weight: 700;
-      line-height: 1.45;
+      max-width: 22em;
+      font-size: 1.2rem;
     }
-
-    .lede {
-      margin: 6px 0 0;
-      max-width: 36em;
+    .en {
+      margin: 8px 0 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
     }
-
-    .rainbow { width: 112px; height: auto; margin-top: 8px; }
-
-    .hero-art {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 14px 14px 16px;
-      background: var(--card);
-      border: 3px solid var(--line);
-      border-radius: 28px;
-      color: inherit;
-      text-decoration: none;
-      box-shadow: 0 14px 32px var(--shadow);
-    }
-
-    .hero-art img {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: #fff;
-    }
-
     .quote {
-      margin: 0;
-      padding: 16px 18px 14px;
-      background: #fff;
-      border: 3px solid var(--ink);
-      border-radius: 22px 22px 22px 8px;
-      box-shadow: 5px 5px 0 var(--sun);
+      margin: 28px 0 0;
+      padding: 0;
+      border: 0;
+      max-width: 22em;
     }
-
     .quote p {
       margin: 0;
-      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
-      line-height: 1.55;
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.6;
     }
-
     .quote footer {
       margin-top: 10px;
       color: var(--ink-soft);
       font-size: 1rem;
     }
-
-    .btn {
-      appearance: none;
+    .enter {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 60px;
-      padding: 0 24px;
-      border: 3px solid var(--ink);
-      border-radius: 999px;
-      background: var(--sun);
-      color: var(--ink);
-      font: inherit;
-      font-weight: 700;
+      min-height: 56px;
+      margin-top: 8px;
+      padding: 8px 0;
+      color: inherit;
+      font-size: 1.3rem;
       text-decoration: none;
-      box-shadow: 0 4px 0 var(--sun-deep);
-      cursor: pointer;
+      border-bottom: 1px solid var(--ink);
     }
 
-    .btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--sun-deep);
+    .feature { color: inherit; text-decoration: none; }
+    .mat {
+      display: block;
+      padding: 14px;
+      background: var(--paper);
+      box-shadow: 0 16px 36px var(--shadow);
     }
+    .mat img { display: block; width: 100%; height: auto; background: #fff; }
+    .feature .wall-label { max-width: 22em; }
 
-    .hero-follow .btn { margin-top: 16px; }
-
-    .section { padding: 36px 0 8px; scroll-margin-top: 84px; }
-
-    .section h2 {
+    .room { padding: 72px 0 12px; scroll-margin-top: 80px; }
+    .room h2 {
       margin: 0 0 8px;
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.2;
     }
-
-    .section-intro {
-      margin: 0 0 20px;
-      max-width: 38em;
+    .room-lead {
+      margin: 0 0 40px;
+      max-width: 28em;
+      color: var(--ink-soft);
     }
-
-    .gallery {
+    .wall {
       list-style: none;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 64px 48px;
       margin: 0;
-      padding: 0;
+      padding: 28px 0 20px;
     }
-
-    .card-link {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      height: 100%;
-      padding: 12px 12px 14px;
-      background: var(--card);
-      border: 3px solid var(--line);
-      border-radius: 24px;
+    .hang-link {
+      display: block;
       color: inherit;
       text-decoration: none;
-      box-shadow: 0 10px 24px var(--shadow);
     }
-
-    .card-link img {
+    .wall-label {
       display: block;
-      width: 100%;
-      height: auto;
-      background: #fff;
+      max-width: 36em;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
     }
-
-    .card-label {
-      text-align: center;
-      font-size: 1.15rem;
+    .wall-num {
+      display: block;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+    }
+    .wall-title {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.35rem;
       line-height: 1.35;
     }
-
-    .card-note {
+    .wall-note {
       display: block;
-      margin-top: 2px;
-      font-size: 1rem;
-      font-weight: 400;
+      margin-top: 6px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    .alcove {
+      grid-column: 1 / -1;
+      margin: 12px 0 0;
+      padding-top: 8px;
+    }
+    .alcove h3 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    .alcove p {
+      margin: 6px 0 0;
       color: var(--ink-soft);
     }
 
-    .series-note {
-      grid-column: 1 / -1;
-      margin: 4px 0 0;
-      padding: 14px 18px;
-      background: #fff;
-      border: 3px solid var(--line);
-      border-radius: 20px;
-      font-weight: 700;
-      line-height: 1.45;
+    .closing {
+      padding: 88px 0 36px;
+      scroll-margin-top: 80px;
     }
-
-    @media (hover: hover) {
-      .card-link:hover,
-      .hero-art:hover,
-      .nav a:hover {
-        border-color: #e7b89a;
-      }
+    .plaque {
+      max-width: 38em;
     }
-
-    .card-link:active,
-    .hero-art:active { transform: translateY(2px); }
-
-    .note-card,
-    .about-card {
-      padding: clamp(18px, 3vw, 32px);
-      background: var(--card);
-      border: 3px solid var(--line);
-      border-radius: 28px;
-      box-shadow: 0 10px 24px var(--shadow);
-    }
-
-    .note-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .note-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .note-card p { margin: 6px 0 0; }
-    .note-card .note-title { margin: 0; }
-
-    .crayon { width: 48px; height: 48px; flex: none; }
-
-    .about-card { max-width: 760px; }
-
-    .about-card p { margin: 0 0 0.85em; }
-    .about-card p:last-of-type { margin-bottom: 0; }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 18px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .chips li {
-      display: inline-flex;
-      align-items: center;
-      min-height: 48px;
-      padding: 0 16px;
-      border-radius: 999px;
-      background: #fff;
-      border: 2px solid var(--line);
-      font-weight: 700;
-    }
-
-    .chips li:nth-child(1) { background: #e5f6fb; }
-    .chips li:nth-child(2) { background: #ffe7cf; }
-    .chips li:nth-child(3) { background: #fde3ef; }
+    .plaque h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 3vw, 2.3rem); }
+    .plaque p { margin: 0 0 0.9em; }
+    .more { padding-bottom: 8px; }
+    .more p { color: var(--ink-soft); }
 
     .site-footer {
-      margin-top: 28px;
-      padding: 28px 0 40px;
+      padding: 12px 0 48px;
       color: var(--ink-soft);
+      font-size: 1rem;
     }
-
     .site-footer p { margin: 0 0 4px; }
-
-    .site-footer a {
-      color: inherit;
-      font-weight: 700;
-    }
+    .site-footer a { color: inherit; }
 
     .viewer[hidden] { display: none !important; }
-
     .viewer {
       position: fixed;
       inset: 0;
       z-index: 30;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      grid-template-areas: "stage" "label" "nav";
       height: 100vh;
       height: 100dvh;
+      background: var(--wall);
       padding:
         max(12px, env(safe-area-inset-top))
-        max(12px, env(safe-area-inset-right))
-        max(12px, env(safe-area-inset-bottom))
-        max(12px, env(safe-area-inset-left));
-      background: var(--paper);
+        max(16px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
     }
-
-    .viewer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    #viewer-back { min-width: 120px; }
-
-    .viewer-count-block { text-align: right; }
-
-    .viewer-count { margin: 0; font-size: 1.45rem; }
-    .viewer-total { margin: 0; color: var(--ink-soft); font-size: 1rem; }
-
-    .viewer-stage {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-
+    .viewer-stage { grid-area: stage; position: relative; min-height: 0; }
     .viewer-frame {
       position: absolute;
       inset: 0;
@@ -429,7 +285,6 @@
       justify-content: center;
       padding: 8px;
     }
-
     .viewer-frame img {
       display: block;
       width: auto;
@@ -438,902 +293,64 @@
       max-height: 100%;
       object-fit: contain;
       background: #fff;
-      box-shadow: 0 12px 36px var(--shadow);
+      box-shadow: 0 16px 36px var(--shadow);
+      padding: 10px;
     }
-
-    .viewer-caption { text-align: center; }
-
-    .viewer-title {
+    .viewer-label {
+      grid-area: label;
+      text-align: center;
+      padding: 8px 8px 4px;
+    }
+    .viewer-index {
       margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .viewer-title[hidden],
-    .viewer-error[hidden] { display: none !important; }
-
-    .viewer-detail {
-      margin: 2px 0 0;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
       color: var(--ink-soft);
     }
-
-    .viewer-error {
+    .viewer-heading {
       margin: 4px 0 0;
-      font-weight: 700;
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      line-height: 1.35;
     }
-
+    .viewer-note {
+      margin: 6px auto 0;
+      max-width: 36em;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    .viewer-error { margin: 6px 0 0; font-weight: 500; }
+    .viewer-error[hidden], .viewer-note[hidden] { display: none !important; }
     .viewer-nav {
+      grid-area: nav;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
     }
-
-    .viewer-nav .btn { width: 100%; }
+    .viewer-nav button {
+      appearance: none;
+      min-height: 60px;
+      padding: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .viewer-nav button:hover { background: rgba(255, 252, 247, 0.55); }
+    .viewer-nav button:focus { outline: none; }
+    .viewer-nav button:focus-visible {
+      outline: none;
+      background: rgba(255, 252, 247, 0.8);
+      box-shadow: inset 0 -2px 0 var(--ink);
+    }
 
     .noscript {
-      margin: 0 0 16px;
-      padding: 12px 14px;
-      background: #fff;
-      border-radius: 16px;
+      margin: 0 0 20px;
+      color: var(--ink-soft);
     }
-
-    @media (max-height: 520px) {
-      .viewer {
-        display: grid;
-        grid-template-columns: minmax(148px, 200px) minmax(0, 1fr);
-        grid-template-rows: auto auto auto minmax(0, 1fr);
-        grid-template-areas:
-          "back stage"
-          "meta stage"
-          "nav stage"
-          "caption stage";
-        align-items: stretch;
-        column-gap: 12px;
-      }
-      .viewer-top { display: contents; }
-      #viewer-back { grid-area: back; width: 100%; min-height: 48px; align-self: start; }
-      .viewer-count-block { grid-area: meta; text-align: left; align-self: center; }
-      .viewer-nav {
-        grid-area: nav;
-        grid-template-columns: 1fr;
-        align-self: start;
-      }
-      .viewer-nav .btn { min-height: 48px; }
-      .viewer-stage { grid-area: stage; min-height: 0; align-self: stretch; }
-      .viewer-caption { grid-area: caption; align-self: end; }
-    }
-
-    @media (min-width: 720px) {
-      .gallery {
-        grid-template-columns: 1fr 1fr;
-        gap: 22px;
-      }
-    }
-
-    @media (min-width: 900px) {
-      .hero { padding-top: 40px; }
-      .hero-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas:
-          "intro art"
-          "follow art";
-        align-items: center;
-        column-gap: 56px;
-        row-gap: 8px;
-      }
-      .hero-intro { grid-area: intro; }
-      .hero-follow { grid-area: follow; align-self: start; }
-      .hero-art { grid-area: art; }
-    }
-
-    @media (max-width: 380px) {
-      h1 { font-size: 2.3rem; }
-      .sun-lg { width: 56px; height: 56px; }
-      .btn { padding: 0 16px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .btn:active,
-      .card-link:active,
-      .hero-art:active { transform: none; }
-    }
-  </style>
-</head>
-<body id="top">
-  <a class="skip" href="#gallery">跳到画</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <svg class="sun sun-sm" viewBox="0 0 64 64" aria-hidden="true">
-          <g fill="none" stroke="#e7a322" stroke-width="3" stroke-linecap="round">
-            <path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>
-          </g>
-          <circle cx="32" cy="32" r="14" fill="#ffcf70" stroke="#4a3426" stroke-width="2.5"/>
-          <circle cx="27" cy="30" r="1.8" fill="#4a3426"/>
-          <circle cx="37" cy="30" r="1.8" fill="#4a3426"/>
-          <path d="M26 36.5c1.8 2.6 10.2 2.6 12 0" fill="none" stroke="#4a3426" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        铁铁的画
-      </a>
-      <nav aria-label="页面">
-        <div class="nav">
-          <a href="#gallery">看画</a>
-          <a href="#about">认识铁铁</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-intro">
-          <div class="title-row">
-            <svg class="sun sun-lg" viewBox="0 0 64 64" aria-hidden="true">
-              <g fill="none" stroke="#e7a322" stroke-width="3" stroke-linecap="round">
-                <path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>
-              </g>
-              <circle cx="32" cy="32" r="14" fill="#ffcf70" stroke="#4a3426" stroke-width="2.5"/>
-              <circle cx="27" cy="30" r="1.8" fill="#4a3426"/>
-              <circle cx="37" cy="30" r="1.8" fill="#4a3426"/>
-              <path d="M26 36.5c1.8 2.6 10.2 2.6 12 0" fill="none" stroke="#4a3426" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <div>
-              <h1>铁铁的画</h1>
-              <p class="en" lang="en">Tietie's pictures</p>
-            </div>
-          </div>
-          <p class="hello">你好！我是铁铁。</p>
-          <p class="lede">我喜欢画画。点一下，就能看大图。</p>
-          <svg class="rainbow" viewBox="0 0 120 48" aria-hidden="true">
-            <path d="M8 44Q60 4 112 44" fill="none" stroke="#f3a7b8" stroke-width="7" stroke-linecap="round"/>
-            <path d="M20 44Q60 16 100 44" fill="none" stroke="#ffcf70" stroke-width="7" stroke-linecap="round"/>
-            <path d="M32 44Q60 26 88 44" fill="none" stroke="#8ecae6" stroke-width="7" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <a class="hero-art" href="images/art_03.jpg" data-work="3">
-          <img
-            src="images/art_03.jpg"
-            width="1600"
-            height="2263"
-            alt="铁铁的第 3 张画"
-            fetchpriority="high"
-            decoding="async">
-          <span class="card-label" aria-hidden="true">第 3 张 · 点开看大图</span>
-        </a>
-
-        <div class="hero-follow">
-          <blockquote class="quote">
-            <p>「彩虹色的恐龙、会飞的房子、永远笑眯眯的太阳公公。」</p>
-            <footer>铁铁，五岁</footer>
-          </blockquote>
-          <a class="btn" href="#gallery">看全部的画</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="gallery" aria-labelledby="gallery-title">
-      <div class="wrap">
-        <h2 id="gallery-title">全部的画</h2>
-        <p class="section-intro">一共 48 张。点开一张，可以看大图，也可以看上一张、下一张。从第 29 张起，是新送来的。</p>
-        <noscript>
-          <p class="noscript">点开一张画，可以看大图。看完后，用浏览器的返回键回到这里。</p>
-        </noscript>
-        <ul class="gallery">
-          <li>
-            <a class="card-link" href="images/art_01.jpg" data-work="1">
-              <img
-                src="images/thumbs/thumb_01.jpg"
-                srcset="images/thumbs/thumb_01.jpg 565w, images/art_01.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 1 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 1 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_02.jpg" data-work="2">
-              <img
-                src="images/thumbs/thumb_02.jpg"
-                srcset="images/thumbs/thumb_02.jpg 565w, images/art_02.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 2 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 2 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_03.jpg" data-work="3">
-              <img
-                src="images/thumbs/thumb_03.jpg"
-                srcset="images/thumbs/thumb_03.jpg 565w, images/art_03.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 3 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 3 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_04.jpg" data-work="4">
-              <img
-                src="images/thumbs/thumb_04.jpg"
-                srcset="images/thumbs/thumb_04.jpg 565w, images/art_04.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 4 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 4 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_05.jpg" data-work="5">
-              <img
-                src="images/thumbs/thumb_05.jpg"
-                srcset="images/thumbs/thumb_05.jpg 565w, images/art_05.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 5 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 5 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_06.jpg" data-work="6">
-              <img
-                src="images/thumbs/thumb_06.jpg"
-                srcset="images/thumbs/thumb_06.jpg 565w, images/art_06.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 6 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 6 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_07.jpg" data-work="7">
-              <img
-                src="images/thumbs/thumb_07.jpg"
-                srcset="images/thumbs/thumb_07.jpg 565w, images/art_07.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 7 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 7 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_08.jpg" data-work="8">
-              <img
-                src="images/thumbs/thumb_08.jpg"
-                srcset="images/thumbs/thumb_08.jpg 565w, images/art_08.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 8 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 8 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_09.jpg" data-work="9">
-              <img
-                src="images/thumbs/thumb_09.jpg"
-                srcset="images/thumbs/thumb_09.jpg 565w, images/art_09.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 9 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 9 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_10.jpg" data-work="10">
-              <img
-                src="images/thumbs/thumb_10.jpg"
-                srcset="images/thumbs/thumb_10.jpg 565w, images/art_10.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 10 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 10 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_11.jpg" data-work="11">
-              <img
-                src="images/thumbs/thumb_11.jpg"
-                srcset="images/thumbs/thumb_11.jpg 565w, images/art_11.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 11 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 11 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_12.jpg" data-work="12">
-              <img
-                src="images/thumbs/thumb_12.jpg"
-                srcset="images/thumbs/thumb_12.jpg 565w, images/art_12.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 12 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 12 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_13.jpg" data-work="13">
-              <img
-                src="images/thumbs/thumb_13.jpg"
-                srcset="images/thumbs/thumb_13.jpg 565w, images/art_13.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 13 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 13 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_14.jpg" data-work="14">
-              <img
-                src="images/thumbs/thumb_14.jpg"
-                srcset="images/thumbs/thumb_14.jpg 565w, images/art_14.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 14 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 14 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_15.jpg" data-work="15">
-              <img
-                src="images/thumbs/thumb_15.jpg"
-                srcset="images/thumbs/thumb_15.jpg 565w, images/art_15.jpg 1600w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1600"
-                height="2263"
-                alt="铁铁的第 15 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 15 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_16.jpg" data-work="16">
-              <img
-                src="images/thumbs/thumb_16.jpg"
-                srcset="images/thumbs/thumb_16.jpg 400w, images/art_16.jpg 1200w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1200"
-                height="848"
-                alt="铁铁的第 16 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 16 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_17.jpg" data-work="17">
-              <img
-                src="images/thumbs/thumb_17.jpg"
-                srcset="images/thumbs/thumb_17.jpg 400w, images/art_17.jpg 1200w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1200"
-                height="848"
-                alt="铁铁的第 17 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 17 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_18.jpg" data-work="18">
-              <img
-                src="images/thumbs/thumb_18.jpg"
-                srcset="images/thumbs/thumb_18.jpg 400w, images/art_18.jpg 1200w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1200"
-                height="866"
-                alt="铁铁的第 18 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 18 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_19.jpg" data-work="19">
-              <img
-                src="images/thumbs/thumb_19.jpg"
-                srcset="images/thumbs/thumb_19.jpg 400w, images/art_19.jpg 1200w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1200"
-                height="866"
-                alt="铁铁的第 19 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 19 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_20.jpg" data-work="20">
-              <img
-                src="images/thumbs/thumb_20.jpg"
-                srcset="images/thumbs/thumb_20.jpg 400w, images/art_20.jpg 1200w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1200"
-                height="848"
-                alt="铁铁的第 20 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 20 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_21.jpg" data-work="21">
-              <img
-                src="images/thumbs/thumb_21.jpg"
-                srcset="images/thumbs/thumb_21.jpg 400w, images/art_21.jpg 1200w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1200"
-                height="848"
-                alt="铁铁的第 21 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 21 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_22.jpg" data-work="22">
-              <img
-                src="images/thumbs/thumb_22.jpg"
-                srcset="images/thumbs/thumb_22.jpg 400w, images/art_22.jpg 848w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="848"
-                height="1200"
-                alt="铁铁的第 22 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 22 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_23.jpg" data-work="23">
-              <img
-                src="images/thumbs/thumb_23.jpg"
-                srcset="images/thumbs/thumb_23.jpg 400w, images/art_23.jpg 848w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="848"
-                height="1200"
-                alt="铁铁的第 23 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 23 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_24.jpg" data-work="24">
-              <img
-                src="images/thumbs/thumb_24.jpg"
-                srcset="images/thumbs/thumb_24.jpg 400w, images/art_24.jpg 848w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="848"
-                height="1200"
-                alt="铁铁的第 24 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 24 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_25.jpg" data-work="25">
-              <img
-                src="images/thumbs/thumb_25.jpg"
-                srcset="images/thumbs/thumb_25.jpg 400w, images/art_25.jpg 848w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="848"
-                height="1200"
-                alt="铁铁的第 25 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 25 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_26.jpg" data-work="26">
-              <img
-                src="images/thumbs/thumb_26.jpg"
-                srcset="images/thumbs/thumb_26.jpg 400w, images/art_26.jpg 1200w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="1200"
-                height="848"
-                alt="铁铁的第 26 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 26 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_27.jpg" data-work="27">
-              <img
-                src="images/thumbs/thumb_27.jpg"
-                srcset="images/thumbs/thumb_27.jpg 400w, images/art_27.jpg 849w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="849"
-                height="1200"
-                alt="铁铁的第 27 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 27 张</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/art_28.jpg" data-work="28">
-              <img
-                src="images/thumbs/thumb_28.jpg"
-                srcset="images/thumbs/thumb_28.jpg 400w, images/art_28.jpg 848w"
-                sizes="(max-width: 719px) calc(100vw - 64px), (max-width: 1100px) calc(50vw - 56px), 490px"
-                width="848"
-                height="1200"
-                alt="铁铁的第 28 张画"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 28 张</span>
-            </a>
-          </li>
-          <li class="series-note">从这里开始，是新送来的画。</li>
-          <li>
-            <a class="card-link" href="images/new/01-princess-crown.jpg" data-work="29" data-title="戴皇冠的公主" data-detail="纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。">
-              <img
-                src="images/new/01-princess-crown.jpg"
-                width="1040"
-                height="1582"
-                alt="铁铁的第 29 张，戴皇冠的公主"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 29 张<br>戴皇冠的公主</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/02-clay-creature.jpg" data-work="30" data-title="粉色小泥偶" data-detail="这是一个小泥塑。">
-              <img
-                src="images/new/02-clay-creature.jpg"
-                width="955"
-                height="732"
-                alt="铁铁的第 30 张，粉色小泥偶"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 30 张<br>粉色小泥偶</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/03-green-fairy-mom.jpg" data-work="31" data-title="绿色小仙女" data-detail="纸上写着「妈妈生日快乐 我爱你」。">
-              <img
-                src="images/new/03-green-fairy-mom.jpg"
-                width="1236"
-                height="1707"
-                alt="铁铁的第 31 张，绿色小仙女"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 31 张<br>绿色小仙女<span class="card-note">妈妈生日快乐 我爱你</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/04a-blue-hair-girl.jpg" data-work="32" data-title="蓝头发的女孩" data-detail="纸上写着日期 2026.8.7，下一行从「小铁的」写起。">
-              <img
-                src="images/new/04a-blue-hair-girl.jpg"
-                width="640"
-                height="1707"
-                alt="铁铁的第 32 张，蓝头发的女孩"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 32 张<br>蓝头发的女孩<span class="card-note">2026.8.7</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/04b-painted-balloon.jpg" data-work="33" data-title="画了画的气球" data-detail="透明气球上画了彩虹、蝴蝶和一个小人。">
-              <img
-                src="images/new/04b-painted-balloon.jpg"
-                width="624"
-                height="846"
-                alt="铁铁的第 33 张，画了画的气球"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 33 张<br>画了画的气球</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/04c-drawing-and-flamingo.jpg" data-work="34" data-title="小画和火烈鸟" data-detail="一张画，旁边是泥做的火烈鸟，放在一起。">
-              <img
-                src="images/new/04c-drawing-and-flamingo.jpg"
-                width="630"
-                height="673"
-                alt="铁铁的第 34 张，小画和火烈鸟"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 34 张<br>小画和火烈鸟</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/05-nine-cats.jpg" data-work="35" data-title="九只小猫" data-detail="一张纸上有九只小猫。">
-              <img
-                src="images/new/05-nine-cats.jpg"
-                width="1124"
-                height="1520"
-                alt="铁铁的第 35 张，九只小猫"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 35 张<br>九只小猫</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/06-peacock-bird.jpg" data-work="36" data-title="绿尾巴的鸟" data-detail="纸上的画。绿色的大尾巴，蓝色的身体。">
-              <img
-                src="images/new/06-peacock-bird.jpg"
-                width="960"
-                height="1190"
-                alt="铁铁的第 36 张，绿尾巴的鸟"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 36 张<br>绿尾巴的鸟</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/07-rainbow-character.jpg" data-work="37" data-title="彩虹下的小人" data-detail="纸上的画。小人站在大大的彩虹下面。">
-              <img
-                src="images/new/07-rainbow-character.jpg"
-                width="1276"
-                height="1062"
-                alt="铁铁的第 37 张，彩虹下的小人"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 37 张<br>彩虹下的小人</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/08-jasmine-bag.jpg" data-work="38" data-title="写着 Jasmine 的纸袋" data-detail="纸袋上写着 Jasmine，还画了穿紫裙子的公主、蝴蝶和草地。">
-              <img
-                src="images/new/08-jasmine-bag.jpg"
-                width="690"
-                height="840"
-                alt="铁铁的第 38 张，写着 Jasmine 的纸袋"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 38 张<br>写着 <span lang="en">Jasmine</span> 的纸袋</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/09-painted-shirt.jpg" data-work="39" data-title="画了花和树的白衣服" data-detail="白衣服上画了太阳、树、花、小鸟和蝴蝶。">
-              <img
-                src="images/new/09-painted-shirt.jpg"
-                width="1279"
-                height="1195"
-                alt="铁铁的第 39 张，画了花和树的白衣服"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 39 张<br>画了花和树的白衣服</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/10-dogs-house.jpg" data-work="40" data-title="小狗、房子和爱心" data-detail="纸上有小动物、房子、桌子、衣服，还有绿色爱心盒子。">
-              <img
-                src="images/new/10-dogs-house.jpg"
-                width="1281"
-                height="1136"
-                alt="铁铁的第 40 张，小狗、房子和爱心"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 40 张<br>小狗、房子和爱心</span>
-            </a>
-          </li>
-          <li class="series-note">黄色小人纸工。下面六张是同一套，每一张都留着。</li>
-          <li>
-            <a class="card-link" href="images/new/11-yellow-crafts.jpg" data-work="41" data-title="黄色小人纸工" data-detail="这一套纸工放在一起看。">
-              <img
-                src="images/new/11-yellow-crafts.jpg"
-                width="1105"
-                height="1530"
-                alt="铁铁的第 41 张，黄色小人纸工"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 41 张<br>黄色小人纸工</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/11a-yellow-set.jpg" data-work="42" data-title="好多黄色小人" data-detail="黄色小人纸工的一页。">
-              <img
-                src="images/new/11a-yellow-set.jpg"
-                width="678"
-                height="733"
-                alt="铁铁的第 42 张，好多黄色小人"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 42 张<br>好多黄色小人</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/11b-banana-moon.jpg" data-work="43" data-title="坐在黄月亮上" data-detail="黄色小人纸工的一页。">
-              <img
-                src="images/new/11b-banana-moon.jpg"
-                width="352"
-                height="490"
-                alt="铁铁的第 43 张，坐在黄月亮上"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 43 张<br>坐在黄月亮上</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/11c-star-hat.jpg" data-work="44" data-title="星星帽子的小人" data-detail="黄色小人纸工的一页。">
-              <img
-                src="images/new/11c-star-hat.jpg"
-                width="352"
-                height="471"
-                alt="铁铁的第 44 张，星星帽子的小人"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 44 张<br>星星帽子的小人</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/11d-bow-character.jpg" data-work="45" data-title="蝴蝶结小人" data-detail="黄色小人纸工的一页。">
-              <img
-                src="images/new/11d-bow-character.jpg"
-                width="624"
-                height="720"
-                alt="铁铁的第 45 张，蝴蝶结小人"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 45 张<br>蝴蝶结小人</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/11e-plus-card.jpg" data-work="46" data-title="画了加号的小卡片" data-detail="黄色小人纸工的一页。">
-              <img
-                src="images/new/11e-plus-card.jpg"
-                width="352"
-                height="481"
-                alt="铁铁的第 46 张，画了加号的小卡片"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 46 张<br>画了加号的小卡片</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/12-dress-up-dolls.jpg" data-work="47" data-title="好朋友一起换装盲袋" data-detail="纸娃娃换装，两个好朋友。">
-              <img
-                src="images/new/12-dress-up-dolls.jpg"
-                width="1274"
-                height="1611"
-                alt="铁铁的第 47 张，好朋友一起换装盲袋"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 47 张<br>好朋友一起换装盲袋</span>
-            </a>
-          </li>
-          <li>
-            <a class="card-link" href="images/new/13-flower-designs.jpg" data-work="48" data-title="大花和许多小花样" data-detail="纸上有一朵大大的蓝绿色花，还有很多小图案。">
-              <img
-                src="images/new/13-flower-designs.jpg"
-                width="960"
-                height="788"
-                alt="铁铁的第 48 张，大花和许多小花样"
-                loading="lazy"
-                decoding="async">
-              <span class="card-label" aria-hidden="true">第 48 张<br>大花和许多小花样</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="soon-title">
-      <div class="wrap">
-        <h2 id="soon-title">还会再画</h2>
-        <div class="note-card">
-          <svg class="crayon" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M18 8h12v22H18z" fill="#f0997a" stroke="#4a3426" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M18 30h12l-6 11z" fill="#ffd7bf" stroke="#4a3426" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M18 14h12" stroke="#4a3426" stroke-width="2.4"/>
-          </svg>
-          <div>
-            <p class="note-title">铁铁还在画。</p>
-            <p>以后还会有新的画，下次再来看呀。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <h2 id="about-title">认识铁铁</h2>
-        <div class="about-card">
-          <p>铁铁的大名是吕行，也叫 <span lang="en">Tietie Jasmine Lü</span>。</p>
-          <p>她 2021 年出生在广州。</p>
-          <p>从两岁起，铁铁就开始画画。</p>
-          <p>她喜欢用水彩、蜡笔和彩铅画画。</p>
-          <p>画里有会飞的房子、长翅膀的鱼，还有永远笑眯眯的太阳公公。</p>
-          <ul class="chips" aria-label="画画用的工具">
-            <li>水彩</li>
-            <li>蜡笔</li>
-            <li>彩铅</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p><strong>铁铁的画</strong></p>
-      <p>吕行 · 广州</p>
-      <p>这些画都是铁铁画的。</p>
-      <p>© 2026 吕行（铁铁）</p>
-      <p><a href="#top">回到最上面</a></p>
-    </div>
-  </footer>
-
-  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-count viewer-total" hidden>
-    <div class="viewer-top">
-      <button class="btn" type="button" id="viewer-back">返回</button>
-      <div class="viewer-count-block">
-        <p class="viewer-count" id="viewer-count">第 1 张</p>
-        <p class="viewer-total" id="viewer-total">一共 48 张</p>
-      </div>
-    </div>
-    <div class="viewer-stage">
-      <div class="viewer-frame">
-        <img id="viewer-img" alt="" width="1600" height="2263">
-      </div>
-    </div>
-    <div class="viewer-caption">
-      <p class="viewer-title" id="viewer-title" hidden></p>
-      <p class="viewer-detail" id="viewer-detail">铁铁画的，画在纸上</p>
-      <p class="viewer-error" id="viewer-error" hidden>这张画没有加载出来。可以看上一张或下一张。</p>
-    </div>
-    <div class="viewer-nav">
-      <button class="btn" type="button" id="viewer-prev"><span aria-hidden="true">← </span>上一张</button>
-      <button class="btn" type="button" id="viewer-next">下一张<span aria-hidden="true"> →</span></button>
-    </div>
-    <p class="visually-hidden" id="viewer-live" aria-live="polite"></p>
-  </div>
-
-  <style>
     .visually-hidden {
       position: absolute;
       width: 1px;
@@ -1345,45 +362,1175 @@
       white-space: nowrap;
       border: 0;
     }
+
+    @media (min-width: 760px) {
+      .wall { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 900px) {
+      .entrance-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.85fr);
+        grid-template-areas:
+          "intro feature"
+          "follow feature";
+        gap: 12px 72px;
+        min-height: calc(100vh - 64px);
+        min-height: calc(100dvh - 64px);
+        padding: 28px 0 56px;
+        align-items: center;
+      }
+      .entrance-intro { grid-area: intro; align-self: end; }
+      .entrance-follow { grid-area: follow; align-self: start; }
+      .feature { grid-area: feature; }
+      .feature { justify-self: end; width: min(100%, 440px); }
+      .feature .mat img {
+        width: auto;
+        max-width: 100%;
+        max-height: calc(100vh - 200px);
+        max-height: calc(100dvh - 200px);
+      }
+      .viewer {
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "stage label"
+          "nav nav";
+      }
+      .viewer-label {
+        align-self: center;
+        text-align: left;
+        padding: 24px 28px 24px 8px;
+      }
+      .viewer-note { margin-left: 0; }
+    }
+
+    @media (max-height: 520px) {
+      .viewer {
+        grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
+        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "stage label"
+          "nav nav";
+      }
+      .viewer-label { align-self: end; text-align: left; padding: 8px; }
+      .viewer-nav button { min-height: 52px; }
+    }
+
+    @media (max-width: 380px) {
+      h1 { font-size: 2.4rem; }
+      .viewer-nav button { font-size: 1.05rem; padding: 8px 4px; }
+    }
+
+    @media (hover: hover) {
+      .hang-link:hover .mat { box-shadow: 0 20px 42px rgba(62, 44, 24, 0.14); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
+</head>
+<body id="top">
+  <a class="skip" href="#room-1">跳到展厅</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">铁铁的画展</a>
+      <nav aria-label="页面">
+        <div class="nav">
+          <a href="#room-1">展厅</a>
+          <a href="#about">关于</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="entrance">
+      <div class="wrap entrance-grid">
+        <div class="entrance-intro">
+          <p class="eyebrow">儿童画展</p>
+          <h1>铁铁的画展</h1>
+          <hr class="rule">
+          <p class="hello">你好，我是铁铁。请跟家人一起来看。</p>
+          <p class="en" lang="en">Tietie Jasmine Lü</p>
+        </div>
+        <a class="feature" href="images/art_03.jpg" data-work="3">
+          <span class="mat">
+            <img src="images/art_03.jpg" width="1600" height="2263" alt="铁铁的第 3 张画" fetchpriority="high" decoding="async">
+          </span>
+          <span class="wall-label">
+            <span class="wall-num">3</span>
+            <span class="wall-title">先看这一幅</span>
+            <span class="wall-note">铁铁画在纸上</span>
+          </span>
+        </a>
+        <div class="entrance-follow">
+          <blockquote class="quote">
+            <p>「彩虹色的恐龙、会飞的房子、永远笑眯眯的太阳公公。」</p>
+            <footer>铁铁，五岁</footer>
+          </blockquote>
+          <p><a class="enter" href="#room-1">走进展厅</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="room-1" aria-labelledby="room-1-title">
+      <div class="wrap">
+        <h2 id="room-1-title">展厅一</h2>
+        <p class="room-lead">早些时候的画。点一幅，靠近看。</p>
+        <noscript><p class="noscript">点开一幅画，可以看大图。看完后，用浏览器的返回键回到展厅。</p></noscript>
+        <ul class="wall">
+          <li class="hang">
+            <a class="hang-link" href="images/art_01.jpg" data-work="1" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_01.jpg"
+                srcset="images/thumbs/thumb_01.jpg 565w, images/art_01.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 1 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">1</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_02.jpg" data-work="2" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_02.jpg"
+                srcset="images/thumbs/thumb_02.jpg 565w, images/art_02.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 2 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">2</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_03.jpg" data-work="3" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_03.jpg"
+                srcset="images/thumbs/thumb_03.jpg 565w, images/art_03.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 3 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">3</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_04.jpg" data-work="4" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_04.jpg"
+                srcset="images/thumbs/thumb_04.jpg 565w, images/art_04.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 4 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">4</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_05.jpg" data-work="5" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_05.jpg"
+                srcset="images/thumbs/thumb_05.jpg 565w, images/art_05.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 5 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">5</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_06.jpg" data-work="6" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_06.jpg"
+                srcset="images/thumbs/thumb_06.jpg 565w, images/art_06.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 6 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">6</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_07.jpg" data-work="7" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_07.jpg"
+                srcset="images/thumbs/thumb_07.jpg 565w, images/art_07.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 7 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">7</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_08.jpg" data-work="8" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_08.jpg"
+                srcset="images/thumbs/thumb_08.jpg 565w, images/art_08.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 8 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">8</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_09.jpg" data-work="9" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_09.jpg"
+                srcset="images/thumbs/thumb_09.jpg 565w, images/art_09.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 9 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">9</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_10.jpg" data-work="10" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_10.jpg"
+                srcset="images/thumbs/thumb_10.jpg 565w, images/art_10.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 10 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">10</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_11.jpg" data-work="11" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_11.jpg"
+                srcset="images/thumbs/thumb_11.jpg 565w, images/art_11.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 11 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">11</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_12.jpg" data-work="12" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_12.jpg"
+                srcset="images/thumbs/thumb_12.jpg 565w, images/art_12.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 12 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">12</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_13.jpg" data-work="13" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_13.jpg"
+                srcset="images/thumbs/thumb_13.jpg 565w, images/art_13.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 13 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">13</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_14.jpg" data-work="14" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_14.jpg"
+                srcset="images/thumbs/thumb_14.jpg 565w, images/art_14.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 14 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">14</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_15.jpg" data-work="15" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_15.jpg"
+                srcset="images/thumbs/thumb_15.jpg 565w, images/art_15.jpg 1600w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1600"
+                  height="2263"
+                  alt="铁铁的第 15 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">15</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_16.jpg" data-work="16" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_16.jpg"
+                srcset="images/thumbs/thumb_16.jpg 400w, images/art_16.jpg 1200w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1200"
+                  height="848"
+                  alt="铁铁的第 16 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">16</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_17.jpg" data-work="17" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_17.jpg"
+                srcset="images/thumbs/thumb_17.jpg 400w, images/art_17.jpg 1200w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1200"
+                  height="848"
+                  alt="铁铁的第 17 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">17</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_18.jpg" data-work="18" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_18.jpg"
+                srcset="images/thumbs/thumb_18.jpg 400w, images/art_18.jpg 1200w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1200"
+                  height="866"
+                  alt="铁铁的第 18 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">18</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_19.jpg" data-work="19" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_19.jpg"
+                srcset="images/thumbs/thumb_19.jpg 400w, images/art_19.jpg 1200w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1200"
+                  height="866"
+                  alt="铁铁的第 19 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">19</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_20.jpg" data-work="20" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_20.jpg"
+                srcset="images/thumbs/thumb_20.jpg 400w, images/art_20.jpg 1200w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1200"
+                  height="848"
+                  alt="铁铁的第 20 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">20</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_21.jpg" data-work="21" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_21.jpg"
+                srcset="images/thumbs/thumb_21.jpg 400w, images/art_21.jpg 1200w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1200"
+                  height="848"
+                  alt="铁铁的第 21 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">21</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_22.jpg" data-work="22" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_22.jpg"
+                srcset="images/thumbs/thumb_22.jpg 400w, images/art_22.jpg 848w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="848"
+                  height="1200"
+                  alt="铁铁的第 22 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">22</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_23.jpg" data-work="23" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_23.jpg"
+                srcset="images/thumbs/thumb_23.jpg 400w, images/art_23.jpg 848w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="848"
+                  height="1200"
+                  alt="铁铁的第 23 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">23</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_24.jpg" data-work="24" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_24.jpg"
+                srcset="images/thumbs/thumb_24.jpg 400w, images/art_24.jpg 848w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="848"
+                  height="1200"
+                  alt="铁铁的第 24 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">24</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_25.jpg" data-work="25" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_25.jpg"
+                srcset="images/thumbs/thumb_25.jpg 400w, images/art_25.jpg 848w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="848"
+                  height="1200"
+                  alt="铁铁的第 25 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">25</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_26.jpg" data-work="26" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_26.jpg"
+                srcset="images/thumbs/thumb_26.jpg 400w, images/art_26.jpg 1200w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1200"
+                  height="848"
+                  alt="铁铁的第 26 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">26</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_27.jpg" data-work="27" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_27.jpg"
+                srcset="images/thumbs/thumb_27.jpg 400w, images/art_27.jpg 849w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="849"
+                  height="1200"
+                  alt="铁铁的第 27 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">27</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_28.jpg" data-work="28" data-detail="铁铁画在纸上">
+              <span class="mat">
+                <img
+                  src="images/thumbs/thumb_28.jpg"
+                srcset="images/thumbs/thumb_28.jpg 400w, images/art_28.jpg 848w"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="848"
+                  height="1200"
+                  alt="铁铁的第 28 张画"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">28</span>
+                
+                <span class="wall-note">铁铁画在纸上</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="room" id="room-2" aria-labelledby="room-2-title">
+      <div class="wrap">
+        <h2 id="room-2-title">展厅二</h2>
+        <p class="room-lead">新送来的作品。</p>
+        <ul class="wall">
+          <li class="hang">
+            <a class="hang-link" href="images/new/01-princess-crown.jpg" data-work="29" data-title="戴皇冠的公主" data-detail="纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。">
+              <span class="mat">
+                <img
+                  src="images/new/01-princess-crown.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1040"
+                  height="1582"
+                  alt="铁铁的第 29 张，戴皇冠的公主"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">29</span>
+                <span class="wall-title">戴皇冠的公主</span>
+                <span class="wall-note">纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/02-clay-creature.jpg" data-work="30" data-title="粉色小泥偶" data-detail="这是一个小泥塑。">
+              <span class="mat">
+                <img
+                  src="images/new/02-clay-creature.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="955"
+                  height="732"
+                  alt="铁铁的第 30 张，粉色小泥偶"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">30</span>
+                <span class="wall-title">粉色小泥偶</span>
+                <span class="wall-note">这是一个小泥塑。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/03-green-fairy-mom.jpg" data-work="31" data-title="绿色小仙女" data-detail="纸上写着「妈妈生日快乐 我爱你」。">
+              <span class="mat">
+                <img
+                  src="images/new/03-green-fairy-mom.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1236"
+                  height="1707"
+                  alt="铁铁的第 31 张，绿色小仙女"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">31</span>
+                <span class="wall-title">绿色小仙女</span>
+                <span class="wall-note">纸上写着「妈妈生日快乐 我爱你」。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/04a-blue-hair-girl.jpg" data-work="32" data-title="蓝头发的女孩" data-detail="纸上写着日期 2026.8.7，下一行从「小铁的」写起。">
+              <span class="mat">
+                <img
+                  src="images/new/04a-blue-hair-girl.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="640"
+                  height="1707"
+                  alt="铁铁的第 32 张，蓝头发的女孩"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">32</span>
+                <span class="wall-title">蓝头发的女孩</span>
+                <span class="wall-note">纸上写着日期 2026.8.7，下一行从「小铁的」写起。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/04b-painted-balloon.jpg" data-work="33" data-title="画了画的气球" data-detail="透明气球上画了彩虹、蝴蝶和一个小人。">
+              <span class="mat">
+                <img
+                  src="images/new/04b-painted-balloon.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="624"
+                  height="846"
+                  alt="铁铁的第 33 张，画了画的气球"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">33</span>
+                <span class="wall-title">画了画的气球</span>
+                <span class="wall-note">透明气球上画了彩虹、蝴蝶和一个小人。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/04c-drawing-and-flamingo.jpg" data-work="34" data-title="小画和火烈鸟" data-detail="一张画，旁边是泥做的火烈鸟，放在一起。">
+              <span class="mat">
+                <img
+                  src="images/new/04c-drawing-and-flamingo.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="630"
+                  height="673"
+                  alt="铁铁的第 34 张，小画和火烈鸟"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">34</span>
+                <span class="wall-title">小画和火烈鸟</span>
+                <span class="wall-note">一张画，旁边是泥做的火烈鸟，放在一起。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/05-nine-cats.jpg" data-work="35" data-title="九只小猫" data-detail="一张纸上有九只小猫。">
+              <span class="mat">
+                <img
+                  src="images/new/05-nine-cats.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1124"
+                  height="1520"
+                  alt="铁铁的第 35 张，九只小猫"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">35</span>
+                <span class="wall-title">九只小猫</span>
+                <span class="wall-note">一张纸上有九只小猫。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/06-peacock-bird.jpg" data-work="36" data-title="绿尾巴的鸟" data-detail="纸上的画。绿色的大尾巴，蓝色的身体。">
+              <span class="mat">
+                <img
+                  src="images/new/06-peacock-bird.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="960"
+                  height="1190"
+                  alt="铁铁的第 36 张，绿尾巴的鸟"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">36</span>
+                <span class="wall-title">绿尾巴的鸟</span>
+                <span class="wall-note">纸上的画。绿色的大尾巴，蓝色的身体。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/07-rainbow-character.jpg" data-work="37" data-title="彩虹下的小人" data-detail="纸上的画。小人站在大大的彩虹下面。">
+              <span class="mat">
+                <img
+                  src="images/new/07-rainbow-character.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1276"
+                  height="1062"
+                  alt="铁铁的第 37 张，彩虹下的小人"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">37</span>
+                <span class="wall-title">彩虹下的小人</span>
+                <span class="wall-note">纸上的画。小人站在大大的彩虹下面。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/08-jasmine-bag.jpg" data-work="38" data-title="写着 Jasmine 的纸袋" data-detail="纸袋上写着 Jasmine，还画了穿紫裙子的公主、蝴蝶和草地。">
+              <span class="mat">
+                <img
+                  src="images/new/08-jasmine-bag.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="690"
+                  height="840"
+                  alt="铁铁的第 38 张，写着 Jasmine 的纸袋"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">38</span>
+                <span class="wall-title">写着 <span lang="en">Jasmine</span> 的纸袋</span>
+                <span class="wall-note">纸袋上写着 Jasmine，还画了穿紫裙子的公主、蝴蝶和草地。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/09-painted-shirt.jpg" data-work="39" data-title="画了花和树的白衣服" data-detail="白衣服上画了太阳、树、花、小鸟和蝴蝶。">
+              <span class="mat">
+                <img
+                  src="images/new/09-painted-shirt.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1279"
+                  height="1195"
+                  alt="铁铁的第 39 张，画了花和树的白衣服"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">39</span>
+                <span class="wall-title">画了花和树的白衣服</span>
+                <span class="wall-note">白衣服上画了太阳、树、花、小鸟和蝴蝶。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/10-dogs-house.jpg" data-work="40" data-title="小狗、房子和爱心" data-detail="纸上有小动物、房子、桌子、衣服，还有绿色爱心盒子。">
+              <span class="mat">
+                <img
+                  src="images/new/10-dogs-house.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1281"
+                  height="1136"
+                  alt="铁铁的第 40 张，小狗、房子和爱心"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">40</span>
+                <span class="wall-title">小狗、房子和爱心</span>
+                <span class="wall-note">纸上有小动物、房子、桌子、衣服，还有绿色爱心盒子。</span>
+              </span>
+            </a>
+          </li>
+          <li class="alcove">
+            <h3>黄色小人纸工</h3>
+            <p>同一套里的六幅，都挂在这里。</p>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/11-yellow-crafts.jpg" data-work="41" data-title="黄色小人纸工" data-detail="这一套纸工放在一起看。">
+              <span class="mat">
+                <img
+                  src="images/new/11-yellow-crafts.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1105"
+                  height="1530"
+                  alt="铁铁的第 41 张，黄色小人纸工"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">41</span>
+                <span class="wall-title">黄色小人纸工</span>
+                <span class="wall-note">这一套纸工放在一起看。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/11a-yellow-set.jpg" data-work="42" data-title="好多黄色小人" data-detail="黄色小人纸工的一页。">
+              <span class="mat">
+                <img
+                  src="images/new/11a-yellow-set.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="678"
+                  height="733"
+                  alt="铁铁的第 42 张，好多黄色小人"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">42</span>
+                <span class="wall-title">好多黄色小人</span>
+                <span class="wall-note">黄色小人纸工的一页。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/11b-banana-moon.jpg" data-work="43" data-title="坐在黄月亮上" data-detail="黄色小人纸工的一页。">
+              <span class="mat">
+                <img
+                  src="images/new/11b-banana-moon.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="352"
+                  height="490"
+                  alt="铁铁的第 43 张，坐在黄月亮上"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">43</span>
+                <span class="wall-title">坐在黄月亮上</span>
+                <span class="wall-note">黄色小人纸工的一页。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/11c-star-hat.jpg" data-work="44" data-title="星星帽子的小人" data-detail="黄色小人纸工的一页。">
+              <span class="mat">
+                <img
+                  src="images/new/11c-star-hat.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="352"
+                  height="471"
+                  alt="铁铁的第 44 张，星星帽子的小人"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">44</span>
+                <span class="wall-title">星星帽子的小人</span>
+                <span class="wall-note">黄色小人纸工的一页。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/11d-bow-character.jpg" data-work="45" data-title="蝴蝶结小人" data-detail="黄色小人纸工的一页。">
+              <span class="mat">
+                <img
+                  src="images/new/11d-bow-character.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="624"
+                  height="720"
+                  alt="铁铁的第 45 张，蝴蝶结小人"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">45</span>
+                <span class="wall-title">蝴蝶结小人</span>
+                <span class="wall-note">黄色小人纸工的一页。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/11e-plus-card.jpg" data-work="46" data-title="画了加号的小卡片" data-detail="黄色小人纸工的一页。">
+              <span class="mat">
+                <img
+                  src="images/new/11e-plus-card.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="352"
+                  height="481"
+                  alt="铁铁的第 46 张，画了加号的小卡片"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">46</span>
+                <span class="wall-title">画了加号的小卡片</span>
+                <span class="wall-note">黄色小人纸工的一页。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/12-dress-up-dolls.jpg" data-work="47" data-title="好朋友一起换装盲袋" data-detail="纸娃娃换装，两个好朋友。">
+              <span class="mat">
+                <img
+                  src="images/new/12-dress-up-dolls.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="1274"
+                  height="1611"
+                  alt="铁铁的第 47 张，好朋友一起换装盲袋"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">47</span>
+                <span class="wall-title">好朋友一起换装盲袋</span>
+                <span class="wall-note">纸娃娃换装，两个好朋友。</span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/13-flower-designs.jpg" data-work="48" data-title="大花和许多小花样" data-detail="纸上有一朵大大的蓝绿色花，还有很多小图案。">
+              <span class="mat">
+                <img
+                  src="images/new/13-flower-designs.jpg"
+                  sizes="(max-width: 759px) calc(100vw - 72px), 460px"
+                  width="960"
+                  height="788"
+                  alt="铁铁的第 48 张，大花和许多小花样"
+                  loading="lazy"
+                  decoding="async">
+              </span>
+              <span class="wall-label">
+                <span class="wall-num">48</span>
+                <span class="wall-title">大花和许多小花样</span>
+                <span class="wall-note">纸上有一朵大大的蓝绿色花，还有很多小图案。</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing more">
+      <div class="wrap">
+        <div class="plaque">
+          <h2>还会再挂上新的</h2>
+          <p>铁铁还在画。以后还会有新的作品，下次再来看呀。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="plaque">
+          <h2 id="about-title">关于铁铁</h2>
+          <p>铁铁的大名是吕行，也叫 <span lang="en">Tietie Jasmine Lü</span>。</p>
+          <p>她 2021 年出生在广州。</p>
+          <p>从两岁起，铁铁就开始画画。</p>
+          <p>她喜欢用水彩、蜡笔和彩铅画画。</p>
+          <p>画里有会飞的房子、长翅膀的鱼，还有永远笑眯眯的太阳公公。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>铁铁的画展</p>
+      <p>吕行 · 广州</p>
+      <p>这些都是铁铁做的。</p>
+      <p>© 2026 吕行（铁铁）</p>
+      <p><a href="#top">回到入口</a></p>
+    </div>
+  </footer>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-heading" hidden>
+    <div class="viewer-stage">
+      <div class="viewer-frame">
+        <img id="viewer-img" alt="">
+      </div>
+    </div>
+    <div class="viewer-label">
+      <p class="viewer-index" id="viewer-index"></p>
+      <h2 class="viewer-heading" id="viewer-heading"></h2>
+      <p class="viewer-note" id="viewer-note"></p>
+      <p class="viewer-error" id="viewer-error" hidden>这幅没有加载出来。可以看上一幅或下一幅。</p>
+    </div>
+    <div class="viewer-nav">
+      <button type="button" id="viewer-prev">上一幅</button>
+      <button type="button" id="viewer-back">回到展厅</button>
+      <button type="button" id="viewer-next">下一幅</button>
+    </div>
+    <p class="visually-hidden" id="viewer-live" aria-live="polite"></p>
+  </div>
 
   <script>
     (function () {
       var viewer = document.getElementById("viewer");
       var viewerImg = document.getElementById("viewer-img");
-      var viewerCount = document.getElementById("viewer-count");
-      var viewerTitle = document.getElementById("viewer-title");
-      var viewerDetail = document.getElementById("viewer-detail");
+      var viewerIndex = document.getElementById("viewer-index");
+      var viewerHeading = document.getElementById("viewer-heading");
+      var viewerNote = document.getElementById("viewer-note");
       var viewerLive = document.getElementById("viewer-live");
       var viewerError = document.getElementById("viewer-error");
-      var TOTAL = document.querySelectorAll(".gallery a[data-work]").length;
+      var TOTAL = document.querySelectorAll(".wall a[data-work]").length;
       var current = 1;
       var lastFocus = null;
 
-      document.getElementById("viewer-total").textContent = "一共 " + TOTAL + " 张";
-
-      function galleryLink(n) {
-        return document.querySelector('.gallery a[data-work="' + n + '"]');
+      function wallLink(n) {
+        return document.querySelector('.wall a[data-work="' + n + '"]');
       }
 
       function show(n) {
         current = n;
-        var link = galleryLink(n);
+        var link = wallLink(n);
         var thumb = link.querySelector("img");
         var title = link.getAttribute("data-title") || "";
-        var detail = link.getAttribute("data-detail") || "铁铁画的，画在纸上";
+        var detail = link.getAttribute("data-detail") || "铁铁画在纸上";
         viewerError.hidden = true;
         viewerImg.width = thumb.getAttribute("width");
         viewerImg.height = thumb.getAttribute("height");
-        viewerImg.alt = thumb.getAttribute("alt") || ("铁铁的第 " + n + " 张");
+        viewerImg.alt = thumb.getAttribute("alt") || ("铁铁的画 " + n);
         viewerImg.src = link.getAttribute("href");
-        viewerCount.textContent = "第 " + n + " 张";
-        viewerTitle.hidden = !title;
-        viewerTitle.textContent = title;
-        viewerDetail.textContent = detail;
-        viewerLive.textContent = "第 " + n + " 张，一共 " + TOTAL + " 张。" + (title ? title + "。" : "") + detail;
+        viewerIndex.textContent = n + " / " + TOTAL;
+        if (title) {
+          viewerHeading.textContent = title;
+          viewerNote.hidden = false;
+          viewerNote.textContent = detail;
+        } else {
+          viewerHeading.textContent = detail;
+          viewerNote.hidden = true;
+          viewerNote.textContent = "";
+        }
+        viewerLive.textContent = n + " / " + TOTAL + "。" + viewerHeading.textContent + (title ? "。" + detail : "");
         [n === 1 ? TOTAL : n - 1, n === TOTAL ? 1 : n + 1].forEach(function (i) {
-          var neighbor = galleryLink(i);
+          var neighbor = wallLink(i);
           if (!neighbor) return;
           var preload = new Image();
           preload.src = neighbor.getAttribute("href");
@@ -1426,9 +1573,7 @@
         document.body.classList.remove("viewer-open");
         var focusTarget = lastFocus;
         lastFocus = null;
-        if (!fromPop && location.hash.indexOf("#work-") === 0) {
-          history.back();
-        }
+        if (!fromPop && location.hash.indexOf("#work-") === 0) history.back();
         if (focusTarget && typeof focusTarget.focus === "function") focusTarget.focus();
       }
 
@@ -1456,43 +1601,24 @@
           openWork(Number(link.getAttribute("data-work")));
         });
       });
-
       document.getElementById("viewer-back").addEventListener("click", function () { closeWork(false); });
       document.getElementById("viewer-prev").addEventListener("click", function () { step(-1); });
       document.getElementById("viewer-next").addEventListener("click", function () { step(1); });
-
       viewerImg.addEventListener("error", function () { viewerError.hidden = false; });
       viewerImg.addEventListener("load", function () { viewerError.hidden = true; });
 
       document.addEventListener("keydown", function (event) {
         if (viewer.hidden) return;
-        if (event.key === "Escape") {
-          event.preventDefault();
-          closeWork(false);
-          return;
-        }
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          step(-1);
-          return;
-        }
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          step(1);
-          return;
-        }
+        if (event.key === "Escape") { event.preventDefault(); closeWork(false); return; }
+        if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); return; }
+        if (event.key === "ArrowRight") { event.preventDefault(); step(1); return; }
         if (event.key !== "Tab") return;
         var items = Array.prototype.slice.call(viewer.querySelectorAll("button"));
         if (!items.length) return;
         var first = items[0];
         var last = items[items.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       });
 
       var touchStartX = 0;
@@ -1502,7 +1628,6 @@
         touchStartX = event.changedTouches[0].clientX;
         touchStartY = event.changedTouches[0].clientY;
       }, { passive: true });
-
       viewer.addEventListener("touchend", function (event) {
         if (event.target.closest("button")) return;
         var dx = event.changedTouches[0].clientX - touchStartX;
@@ -1513,7 +1638,6 @@
 
       window.addEventListener("popstate", syncFromHash);
       window.addEventListener("hashchange", syncFromHash);
-
       if (/^#work-\d+$/.test(location.hash)) syncFromHash();
     }());
   </script>
