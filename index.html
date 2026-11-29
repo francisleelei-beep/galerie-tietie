@@ -316,23 +316,26 @@
       backdrop-filter: blur(12px);
     }
     .room-nav[hidden] { display: none; }
-    .room-nav button {
+    .room-nav a {
       justify-self: center;
       min-width: 104px;
       min-height: 60px;
       padding: 0 10px;
       border: 0;
       background: transparent;
-      color: var(--ink);
+      color: inherit;
       font-family: var(--serif);
       font-size: 1.08rem;
       letter-spacing: 0.02em;
+      line-height: 60px;
+      text-align: center;
+      text-decoration: none;
       cursor: pointer;
     }
-    .room-nav button:first-child { justify-self: start; }
-    .room-nav button:last-child { justify-self: end; }
-    .room-nav button:disabled { visibility: hidden; }
-    .room-nav button:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .room-nav a:first-child { justify-self: start; }
+    .room-nav a:last-child { justify-self: end; }
+    .room-nav a.is-off { visibility: hidden; }
+    .room-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
     .room-where { text-align: center; line-height: 1.25; }
     .room-name { margin: 0; font-size: 1.02rem; letter-spacing: 0.04em; }
     .room-count {
@@ -507,7 +510,7 @@
       }
       .viewer-label { align-self: end; padding: 8px 16px; }
       .viewer-nav button { min-height: 52px; }
-      .room-nav button { min-height: 52px; }
+      .room-nav a { min-height: 52px; line-height: 52px; }
     }
   </style>
   <noscript>
@@ -1676,12 +1679,12 @@
   </main>
 
   <nav class="room-nav" id="room-nav" aria-label="展厅" hidden>
-    <button type="button" id="room-prev">上一展厅</button>
+    <a id="room-prev" href="#room-1">上一展厅</a>
     <div class="room-where">
       <p class="room-name" id="room-name">展厅一</p>
       <p class="room-count" id="room-count">1 / 12</p>
     </div>
-    <button type="button" id="room-next">下一展厅</button>
+    <a id="room-next" href="#room-2">下一展厅</a>
   </nav>
   <p class="visually-hidden" id="room-live" aria-live="polite"></p>
 
@@ -1744,8 +1747,8 @@
         roomNav.hidden = !inRoom;
         if (inRoom) {
           currentRoom = Number(id.slice(5));
-          roomPrev.disabled = currentRoom <= 1;
-          roomNext.disabled = currentRoom >= ROOMS;
+          armRoomLink(roomPrev, currentRoom - 1);
+          armRoomLink(roomNext, currentRoom + 1);
           roomCount.textContent = currentRoom + " / " + ROOMS;
           var title = document.getElementById(id + "-title");
           if (roomName && title) roomName.textContent = title.textContent;
@@ -1825,6 +1828,33 @@
         return "#entrance";
       }
 
+      function samePage(hash) {
+        var url = new URL(window.location.href);
+        url.hash = String(hash || "").replace(/^#/, "");
+        return url.href;
+      }
+
+      function remember(mode, route, hash) {
+        var url = samePage(hash);
+        try {
+          if (mode === "push") {
+            if (window.location.href !== url) history.pushState(route, "", url);
+          } else if (mode === "replace") {
+            history.replaceState(route, "", url);
+          }
+        } catch (err) {
+          if (window.location.hash !== hash) window.location.hash = hash;
+        }
+      }
+
+      function armRoomLink(el, n) {
+        var enabled = n >= 1 && n <= ROOMS;
+        el.classList.toggle("is-off", !enabled);
+        el.setAttribute("aria-disabled", enabled ? "false" : "true");
+        el.tabIndex = enabled ? 0 : -1;
+        el.href = samePage(enabled ? "#room-" + n : hashFor({ type: "room", n: currentRoom }));
+      }
+
       function render(route) {
         if (route.type === "work") {
           var n = route.n;
@@ -1841,13 +1871,12 @@
       }
 
       function go(route, mode) {
-        var hash = hashFor(route);
-        if (mode === "push" && location.hash !== hash) history.pushState(route, "", hash);
-        else if (mode === "replace") history.replaceState(route, "", hash);
+        remember(mode, route, hashFor(route));
         render(route);
       }
 
       document.querySelectorAll("a[href^='#']").forEach(function (link) {
+        if (link.id === "room-prev" || link.id === "room-next") return;
         link.addEventListener("click", function (event) {
           var href = link.getAttribute("href");
           if (href === "#entrance" || href === "#about" || /^#room-\d+$/.test(href)) {
@@ -1856,18 +1885,20 @@
           }
         });
       });
+      function stepRoom(event, delta) {
+        event.preventDefault();
+        if (event.currentTarget.getAttribute("aria-disabled") === "true") return;
+        var n = currentRoom + delta;
+        if (n < 1 || n > ROOMS) return;
+        go({ type: "room", n: n }, "push");
+      }
+      roomPrev.addEventListener("click", function (event) { stepRoom(event, -1); });
+      roomNext.addEventListener("click", function (event) { stepRoom(event, 1); });
       document.querySelectorAll("[data-work]").forEach(function (link) {
         link.addEventListener("click", function (event) {
           event.preventDefault();
           go({ type: "work", n: Number(link.getAttribute("data-work")), viewer: true }, "push");
         });
-      });
-
-      roomPrev.addEventListener("click", function () {
-        if (currentRoom > 1) go({ type: "room", n: currentRoom - 1 }, "push");
-      });
-      roomNext.addEventListener("click", function () {
-        if (currentRoom < ROOMS) go({ type: "room", n: currentRoom + 1 }, "push");
       });
 
       document.getElementById("viewer-back").addEventListener("click", function () {
@@ -1928,13 +1959,16 @@
       window.addEventListener("popstate", function () {
         render(parseHash());
       });
+      window.addEventListener("hashchange", function () {
+        render(parseHash());
+      });
 
       var initial = parseHash();
       if (initial.type === "work" && initial.n >= 1 && initial.n <= TOTAL) {
-        history.replaceState({ type: "room", n: roomOf(initial.n) }, "", "#room-" + roomOf(initial.n));
-        history.pushState({ type: "work", n: initial.n, viewer: true }, "", "#work-" + initial.n);
+        remember("replace", { type: "room", n: roomOf(initial.n) }, "#room-" + roomOf(initial.n));
+        remember("push", { type: "work", n: initial.n, viewer: true }, "#work-" + initial.n);
       } else {
-        history.replaceState(initial, "", hashFor(initial));
+        remember("replace", initial, hashFor(initial));
       }
       render(initial);
     })();
