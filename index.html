@@ -255,6 +255,9 @@
       grid-template-columns: 1fr;
       gap: 40px 32px;
     }
+    .room-wide .wall { max-width: 980px; }
+    .room-wide .hang .mat { min-height: 0; }
+    .room-wide .mat img { max-height: min(42vh, 480px); }
     .hang { display: flex; }
     .hang-link {
       display: flex;
@@ -440,6 +443,9 @@
       .room-pair .wall { grid-template-columns: 1fr 1fr; }
       .room-pair .hang .mat { min-height: 420px; }
       .room-pair .mat img { max-height: 380px; }
+      .room-wide .wall { grid-template-columns: 1fr; max-width: 980px; }
+      .room-wide .hang .mat { min-height: 0; }
+      .room-wide .mat img { max-height: min(46vh, 440px); }
       .viewer-label { padding-left: 28px; padding-right: 28px; }
     }
 
@@ -456,6 +462,9 @@
       .room-pair .wall { grid-template-columns: 1fr 1fr; gap: 48px 40px; max-width: 920px; }
       .room-pair .hang .mat { min-height: 460px; padding: 18px; }
       .room-pair .mat img { max-height: 420px; }
+      .room-wide .wall { grid-template-columns: 1fr; max-width: 1040px; }
+      .room-wide .hang .mat { min-height: 0; }
+      .room-wide .mat img { max-height: min(48vh, 480px); }
     }
 
     @media (min-width: 980px) {
@@ -545,12 +554,12 @@
           <p class="en" lang="en">Tietie Jasmine Lü</p>
           <p><a class="enter" href="#room-1">走进展厅</a></p>
         </div>
-        <a class="feature" href="images/new/01-princess-crown.jpg" data-work="1">
+        <a class="feature" href="images/new/01-princess-crown.jpg" data-work="2">
           <span class="mat">
-            <img src="images/new/01-princess-crown.jpg" width="1040" height="1582" alt="铁铁的第 1 张，戴皇冠的公主" fetchpriority="high" decoding="async">
+            <img src="images/new/01-princess-crown.jpg" width="1040" height="1582" alt="铁铁的第 2 张，戴皇冠的公主" fetchpriority="high" decoding="async">
           </span>
           <span class="feature-label">
-            <span class="wall-num">1</span>
+            <span class="wall-num">2</span>
             <span class="wall-title">戴皇冠的公主</span>
             <span class="wall-note">纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。</span>
           </span>
@@ -569,7 +578,7 @@
       <p class="wrap noscript-note">一间一间的展厅需要浏览器打开页面脚本。现在可以把页面向下看，点开一幅画。</p>
     </noscript>
 
-    <section class="view room" id="room-1" data-room="1" aria-labelledby="room-1-title">
+    <section class="view room room-wide" id="room-1" data-room="1" aria-labelledby="room-1-title">
       <div class="wrap">
         <header class="room-head">
           <p class="kicker">儿童画展</p>
@@ -579,73 +588,19 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/new/01-princess-crown.jpg" data-work="1" data-title="戴皇冠的公主" data-detail="纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。">
+            <a class="hang-link" href="images/new/14-hatted-friends.jpg" data-work="1" data-title="四个扎头发的小朋友" data-detail="纸上的画。四个小朋友，头发扎起来，有的系着绿发带。">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/new/01-princess-crown.jpg"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1040"
-                    height="1582"
-                    alt="铁铁的第 1 张，戴皇冠的公主" fetchpriority="high"
+                    src="images/new/14-hatted-friends.jpg"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 980px"
+                    width="2077"
+                    height="997"
+                    alt="铁铁的第 1 张，四个扎头发的小朋友" fetchpriority="high"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">1</span><span class="wall-title">戴皇冠的公主</span><span class="wall-note">纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/new/02-clay-creature.jpg" data-work="2" data-title="粉色小泥偶" data-detail="这是一个小泥塑。">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/new/02-clay-creature.jpg"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="955"
-                    height="732"
-                    alt="铁铁的第 2 张，粉色小泥偶" fetchpriority="high"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">2</span><span class="wall-title">粉色小泥偶</span><span class="wall-note">这是一个小泥塑。</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/new/03-green-fairy-mom.jpg" data-work="3" data-title="绿色小仙女" data-detail="纸上写着「妈妈生日快乐 我爱你」。">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/new/03-green-fairy-mom.jpg"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1236"
-                    height="1707"
-                    alt="铁铁的第 3 张，绿色小仙女" fetchpriority="high"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">3</span><span class="wall-title">绿色小仙女</span><span class="wall-note">纸上写着「妈妈生日快乐 我爱你」。</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/new/04a-blue-hair-girl.jpg" data-work="4" data-title="蓝头发的女孩" data-detail="纸上写着日期 2026.8.7，下一行从「小铁的」写起。">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/new/04a-blue-hair-girl.jpg"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="640"
-                    height="1707"
-                    alt="铁铁的第 4 张，蓝头发的女孩" fetchpriority="high"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">4</span><span class="wall-title">蓝头发的女孩</span><span class="wall-note">纸上写着日期 2026.8.7，下一行从「小铁的」写起。</span>
+                  <span class="wall-num">1</span><span class="wall-title">四个扎头发的小朋友</span><span class="wall-note">纸上的画。四个小朋友，头发扎起来，有的系着绿发带。</span>
                 </span>
               </span>
             </a>
@@ -664,77 +619,73 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/new/04b-painted-balloon.jpg" data-work="5" data-title="画了画的气球" data-detail="透明气球上画了彩虹、蝴蝶和一个小人。">
+            <a class="hang-link" href="images/new/01-princess-crown.jpg" data-work="2" data-title="戴皇冠的公主" data-detail="纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/new/04b-painted-balloon.jpg"
+                    src="images/new/01-princess-crown.jpg"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="624"
-                    height="846"
-                    alt="铁铁的第 5 张，画了画的气球"
-                loading="lazy"
+                    width="1040"
+                    height="1582"
+                    alt="铁铁的第 2 张，戴皇冠的公主" fetchpriority="high"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">5</span><span class="wall-title">画了画的气球</span><span class="wall-note">透明气球上画了彩虹、蝴蝶和一个小人。</span>
+                  <span class="wall-num">2</span><span class="wall-title">戴皇冠的公主</span><span class="wall-note">纸上的画。有皇冠、绿蓝色的头发、蓝披风和粉色裙子，旁边有一颗小心。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/04c-drawing-and-flamingo.jpg" data-work="6" data-title="小画和火烈鸟" data-detail="一张画，旁边是泥做的火烈鸟，放在一起。">
+            <a class="hang-link" href="images/new/02-clay-creature.jpg" data-work="3" data-title="粉色小泥偶" data-detail="这是一个小泥塑。">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/new/04c-drawing-and-flamingo.jpg"
+                    src="images/new/02-clay-creature.jpg"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="630"
-                    height="673"
-                    alt="铁铁的第 6 张，小画和火烈鸟"
-                loading="lazy"
+                    width="955"
+                    height="732"
+                    alt="铁铁的第 3 张，粉色小泥偶" fetchpriority="high"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">6</span><span class="wall-title">小画和火烈鸟</span><span class="wall-note">一张画，旁边是泥做的火烈鸟，放在一起。</span>
+                  <span class="wall-num">3</span><span class="wall-title">粉色小泥偶</span><span class="wall-note">这是一个小泥塑。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/05-nine-cats.jpg" data-work="7" data-title="九只小猫" data-detail="一张纸上有九只小猫。">
+            <a class="hang-link" href="images/new/03-green-fairy-mom.jpg" data-work="4" data-title="绿色小仙女" data-detail="纸上写着「妈妈生日快乐 我爱你」。">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/new/05-nine-cats.jpg"
+                    src="images/new/03-green-fairy-mom.jpg"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1124"
-                    height="1520"
-                    alt="铁铁的第 7 张，九只小猫"
-                loading="lazy"
+                    width="1236"
+                    height="1707"
+                    alt="铁铁的第 4 张，绿色小仙女" fetchpriority="high"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">7</span><span class="wall-title">九只小猫</span><span class="wall-note">一张纸上有九只小猫。</span>
+                  <span class="wall-num">4</span><span class="wall-title">绿色小仙女</span><span class="wall-note">纸上写着「妈妈生日快乐 我爱你」。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/06-peacock-bird.jpg" data-work="8" data-title="绿尾巴的鸟" data-detail="纸上的画。绿色的大尾巴，蓝色的身体。">
+            <a class="hang-link" href="images/new/04a-blue-hair-girl.jpg" data-work="5" data-title="蓝头发的女孩" data-detail="纸上写着日期 2026.8.7，下一行从「小铁的」写起。">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/new/06-peacock-bird.jpg"
+                    src="images/new/04a-blue-hair-girl.jpg"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="960"
-                    height="1190"
-                    alt="铁铁的第 8 张，绿尾巴的鸟"
-                loading="lazy"
+                    width="640"
+                    height="1707"
+                    alt="铁铁的第 5 张，蓝头发的女孩" fetchpriority="high"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">8</span><span class="wall-title">绿尾巴的鸟</span><span class="wall-note">纸上的画。绿色的大尾巴，蓝色的身体。</span>
+                  <span class="wall-num">5</span><span class="wall-title">蓝头发的女孩</span><span class="wall-note">纸上写着日期 2026.8.7，下一行从「小铁的」写起。</span>
                 </span>
               </span>
             </a>
@@ -753,7 +704,96 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/new/07-rainbow-character.jpg" data-work="9" data-title="彩虹下的小人" data-detail="纸上的画。小人站在大大的彩虹下面。">
+            <a class="hang-link" href="images/new/04b-painted-balloon.jpg" data-work="6" data-title="画了画的气球" data-detail="透明气球上画了彩虹、蝴蝶和一个小人。">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/new/04b-painted-balloon.jpg"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="624"
+                    height="846"
+                    alt="铁铁的第 6 张，画了画的气球"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">6</span><span class="wall-title">画了画的气球</span><span class="wall-note">透明气球上画了彩虹、蝴蝶和一个小人。</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/04c-drawing-and-flamingo.jpg" data-work="7" data-title="小画和火烈鸟" data-detail="一张画，旁边是泥做的火烈鸟，放在一起。">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/new/04c-drawing-and-flamingo.jpg"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="630"
+                    height="673"
+                    alt="铁铁的第 7 张，小画和火烈鸟"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">7</span><span class="wall-title">小画和火烈鸟</span><span class="wall-note">一张画，旁边是泥做的火烈鸟，放在一起。</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/05-nine-cats.jpg" data-work="8" data-title="九只小猫" data-detail="一张纸上有九只小猫。">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/new/05-nine-cats.jpg"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1124"
+                    height="1520"
+                    alt="铁铁的第 8 张，九只小猫"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">8</span><span class="wall-title">九只小猫</span><span class="wall-note">一张纸上有九只小猫。</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/new/06-peacock-bird.jpg" data-work="9" data-title="绿尾巴的鸟" data-detail="纸上的画。绿色的大尾巴，蓝色的身体。">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/new/06-peacock-bird.jpg"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="960"
+                    height="1190"
+                    alt="铁铁的第 9 张，绿尾巴的鸟"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">9</span><span class="wall-title">绿尾巴的鸟</span><span class="wall-note">纸上的画。绿色的大尾巴，蓝色的身体。</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="view room" id="room-4" data-room="4" aria-labelledby="room-4-title">
+      <div class="wrap">
+        <header class="room-head">
+          <p class="kicker">儿童画展</p>
+          <h2 id="room-4-title" tabindex="-1">展厅四</h2>
+          <p class="room-lead">新送来的作品。</p>
+        </header>
+        <hr class="rule">
+        <ul class="wall">
+          <li class="hang">
+            <a class="hang-link" href="images/new/07-rainbow-character.jpg" data-work="10" data-title="彩虹下的小人" data-detail="纸上的画。小人站在大大的彩虹下面。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -761,18 +801,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1276"
                     height="1062"
-                    alt="铁铁的第 9 张，彩虹下的小人"
+                    alt="铁铁的第 10 张，彩虹下的小人"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">9</span><span class="wall-title">彩虹下的小人</span><span class="wall-note">纸上的画。小人站在大大的彩虹下面。</span>
+                  <span class="wall-num">10</span><span class="wall-title">彩虹下的小人</span><span class="wall-note">纸上的画。小人站在大大的彩虹下面。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/08-jasmine-bag.jpg" data-work="10" data-title="写着 Jasmine 的纸袋" data-detail="纸袋上写着 Jasmine，还画了穿紫裙子的公主、蝴蝶和草地。">
+            <a class="hang-link" href="images/new/08-jasmine-bag.jpg" data-work="11" data-title="写着 Jasmine 的纸袋" data-detail="纸袋上写着 Jasmine，还画了穿紫裙子的公主、蝴蝶和草地。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -780,18 +820,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="690"
                     height="840"
-                    alt="铁铁的第 10 张，写着 Jasmine 的纸袋"
+                    alt="铁铁的第 11 张，写着 Jasmine 的纸袋"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">10</span><span class="wall-title">写着 <span lang="en">Jasmine</span> 的纸袋</span><span class="wall-note">纸袋上写着 Jasmine，还画了穿紫裙子的公主、蝴蝶和草地。</span>
+                  <span class="wall-num">11</span><span class="wall-title">写着 <span lang="en">Jasmine</span> 的纸袋</span><span class="wall-note">纸袋上写着 Jasmine，还画了穿紫裙子的公主、蝴蝶和草地。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/09-painted-shirt.jpg" data-work="11" data-title="画了花和树的白衣服" data-detail="白衣服上画了太阳、树、花、小鸟和蝴蝶。">
+            <a class="hang-link" href="images/new/09-painted-shirt.jpg" data-work="12" data-title="画了花和树的白衣服" data-detail="白衣服上画了太阳、树、花、小鸟和蝴蝶。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -799,18 +839,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1279"
                     height="1195"
-                    alt="铁铁的第 11 张，画了花和树的白衣服"
+                    alt="铁铁的第 12 张，画了花和树的白衣服"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">11</span><span class="wall-title">画了花和树的白衣服</span><span class="wall-note">白衣服上画了太阳、树、花、小鸟和蝴蝶。</span>
+                  <span class="wall-num">12</span><span class="wall-title">画了花和树的白衣服</span><span class="wall-note">白衣服上画了太阳、树、花、小鸟和蝴蝶。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/10-dogs-house.jpg" data-work="12" data-title="小狗、房子和爱心" data-detail="纸上有小动物、房子、桌子、衣服，还有绿色爱心盒子。">
+            <a class="hang-link" href="images/new/10-dogs-house.jpg" data-work="13" data-title="小狗、房子和爱心" data-detail="纸上有小动物、房子、桌子、衣服，还有绿色爱心盒子。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -818,12 +858,12 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1281"
                     height="1136"
-                    alt="铁铁的第 12 张，小狗、房子和爱心"
+                    alt="铁铁的第 13 张，小狗、房子和爱心"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">12</span><span class="wall-title">小狗、房子和爱心</span><span class="wall-note">纸上有小动物、房子、桌子、衣服，还有绿色爱心盒子。</span>
+                  <span class="wall-num">13</span><span class="wall-title">小狗、房子和爱心</span><span class="wall-note">纸上有小动物、房子、桌子、衣服，还有绿色爱心盒子。</span>
                 </span>
               </span>
             </a>
@@ -832,17 +872,17 @@
       </div>
     </section>
 
-    <section class="view room room-six" id="room-4" data-room="4" aria-labelledby="room-4-title">
+    <section class="view room room-six" id="room-5" data-room="5" aria-labelledby="room-5-title">
       <div class="wrap">
         <header class="room-head">
           <p class="kicker">儿童画展</p>
-          <h2 id="room-4-title" tabindex="-1">展厅四</h2>
+          <h2 id="room-5-title" tabindex="-1">展厅五</h2>
           <p class="room-lead">黄色小人纸工。同一套里的六幅，都挂在这里。</p>
         </header>
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/new/11-yellow-crafts.jpg" data-work="13" data-title="黄色小人纸工" data-detail="这一套纸工放在一起看。">
+            <a class="hang-link" href="images/new/11-yellow-crafts.jpg" data-work="14" data-title="黄色小人纸工" data-detail="这一套纸工放在一起看。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -850,18 +890,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1105"
                     height="1530"
-                    alt="铁铁的第 13 张，黄色小人纸工"
+                    alt="铁铁的第 14 张，黄色小人纸工"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">13</span><span class="wall-title">黄色小人纸工</span><span class="wall-note">这一套纸工放在一起看。</span>
+                  <span class="wall-num">14</span><span class="wall-title">黄色小人纸工</span><span class="wall-note">这一套纸工放在一起看。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/11a-yellow-set.jpg" data-work="14" data-title="好多黄色小人" data-detail="黄色小人纸工的一页。">
+            <a class="hang-link" href="images/new/11a-yellow-set.jpg" data-work="15" data-title="好多黄色小人" data-detail="黄色小人纸工的一页。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -869,18 +909,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="678"
                     height="733"
-                    alt="铁铁的第 14 张，好多黄色小人"
+                    alt="铁铁的第 15 张，好多黄色小人"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">14</span><span class="wall-title">好多黄色小人</span><span class="wall-note">黄色小人纸工的一页。</span>
+                  <span class="wall-num">15</span><span class="wall-title">好多黄色小人</span><span class="wall-note">黄色小人纸工的一页。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/11b-banana-moon.jpg" data-work="15" data-title="坐在黄月亮上" data-detail="黄色小人纸工的一页。">
+            <a class="hang-link" href="images/new/11b-banana-moon.jpg" data-work="16" data-title="坐在黄月亮上" data-detail="黄色小人纸工的一页。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -888,18 +928,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="352"
                     height="490"
-                    alt="铁铁的第 15 张，坐在黄月亮上"
+                    alt="铁铁的第 16 张，坐在黄月亮上"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">15</span><span class="wall-title">坐在黄月亮上</span><span class="wall-note">黄色小人纸工的一页。</span>
+                  <span class="wall-num">16</span><span class="wall-title">坐在黄月亮上</span><span class="wall-note">黄色小人纸工的一页。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/11c-star-hat.jpg" data-work="16" data-title="星星帽子的小人" data-detail="黄色小人纸工的一页。">
+            <a class="hang-link" href="images/new/11c-star-hat.jpg" data-work="17" data-title="星星帽子的小人" data-detail="黄色小人纸工的一页。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -907,18 +947,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="352"
                     height="471"
-                    alt="铁铁的第 16 张，星星帽子的小人"
+                    alt="铁铁的第 17 张，星星帽子的小人"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">16</span><span class="wall-title">星星帽子的小人</span><span class="wall-note">黄色小人纸工的一页。</span>
+                  <span class="wall-num">17</span><span class="wall-title">星星帽子的小人</span><span class="wall-note">黄色小人纸工的一页。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/11d-bow-character.jpg" data-work="17" data-title="蝴蝶结小人" data-detail="黄色小人纸工的一页。">
+            <a class="hang-link" href="images/new/11d-bow-character.jpg" data-work="18" data-title="蝴蝶结小人" data-detail="黄色小人纸工的一页。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -926,18 +966,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="624"
                     height="720"
-                    alt="铁铁的第 17 张，蝴蝶结小人"
+                    alt="铁铁的第 18 张，蝴蝶结小人"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">17</span><span class="wall-title">蝴蝶结小人</span><span class="wall-note">黄色小人纸工的一页。</span>
+                  <span class="wall-num">18</span><span class="wall-title">蝴蝶结小人</span><span class="wall-note">黄色小人纸工的一页。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/11e-plus-card.jpg" data-work="18" data-title="画了加号的小卡片" data-detail="黄色小人纸工的一页。">
+            <a class="hang-link" href="images/new/11e-plus-card.jpg" data-work="19" data-title="画了加号的小卡片" data-detail="黄色小人纸工的一页。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -945,12 +985,12 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="352"
                     height="481"
-                    alt="铁铁的第 18 张，画了加号的小卡片"
+                    alt="铁铁的第 19 张，画了加号的小卡片"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">18</span><span class="wall-title">画了加号的小卡片</span><span class="wall-note">黄色小人纸工的一页。</span>
+                  <span class="wall-num">19</span><span class="wall-title">画了加号的小卡片</span><span class="wall-note">黄色小人纸工的一页。</span>
                 </span>
               </span>
             </a>
@@ -959,17 +999,17 @@
       </div>
     </section>
 
-    <section class="view room room-pair" id="room-5" data-room="5" aria-labelledby="room-5-title">
+    <section class="view room room-pair" id="room-6" data-room="6" aria-labelledby="room-6-title">
       <div class="wrap">
         <header class="room-head">
           <p class="kicker">儿童画展</p>
-          <h2 id="room-5-title" tabindex="-1">展厅五</h2>
+          <h2 id="room-6-title" tabindex="-1">展厅六</h2>
           <p class="room-lead">新送来的作品。</p>
         </header>
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/new/12-dress-up-dolls.jpg" data-work="19" data-title="好朋友一起换装盲袋" data-detail="纸娃娃换装，两个好朋友。">
+            <a class="hang-link" href="images/new/12-dress-up-dolls.jpg" data-work="20" data-title="好朋友一起换装盲袋" data-detail="纸娃娃换装，两个好朋友。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -977,18 +1017,18 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1274"
                     height="1611"
-                    alt="铁铁的第 19 张，好朋友一起换装盲袋"
+                    alt="铁铁的第 20 张，好朋友一起换装盲袋"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">19</span><span class="wall-title">好朋友一起换装盲袋</span><span class="wall-note">纸娃娃换装，两个好朋友。</span>
+                  <span class="wall-num">20</span><span class="wall-title">好朋友一起换装盲袋</span><span class="wall-note">纸娃娃换装，两个好朋友。</span>
                 </span>
               </span>
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/new/13-flower-designs.jpg" data-work="20" data-title="大花和许多小花样" data-detail="纸上有一朵大大的蓝绿色花，还有很多小图案。">
+            <a class="hang-link" href="images/new/13-flower-designs.jpg" data-work="21" data-title="大花和许多小花样" data-detail="纸上有一朵大大的蓝绿色花，还有很多小图案。">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -996,105 +1036,12 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="960"
                     height="788"
-                    alt="铁铁的第 20 张，大花和许多小花样"
+                    alt="铁铁的第 21 张，大花和许多小花样"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">20</span><span class="wall-title">大花和许多小花样</span><span class="wall-note">纸上有一朵大大的蓝绿色花，还有很多小图案。</span>
-                </span>
-              </span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="view room" id="room-6" data-room="6" aria-labelledby="room-6-title">
-      <div class="wrap">
-        <header class="room-head">
-          <p class="kicker">儿童画展</p>
-          <h2 id="room-6-title" tabindex="-1">展厅六</h2>
-          <p class="room-lead">早些时候的画。</p>
-        </header>
-        <hr class="rule">
-        <ul class="wall">
-          <li class="hang">
-            <a class="hang-link" href="images/art_01.jpg" data-work="21" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_01.jpg"
-                srcset="images/thumbs/thumb_01.jpg 565w, images/art_01.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 21 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">21</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_02.jpg" data-work="22" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_02.jpg"
-                srcset="images/thumbs/thumb_02.jpg 565w, images/art_02.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 22 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">22</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_03.jpg" data-work="23" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_03.jpg"
-                srcset="images/thumbs/thumb_03.jpg 565w, images/art_03.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 23 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">23</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_04.jpg" data-work="24" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_04.jpg"
-                srcset="images/thumbs/thumb_04.jpg 565w, images/art_04.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 24 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">24</span><span class="wall-note">铁铁画在纸上</span>
+                  <span class="wall-num">21</span><span class="wall-title">大花和许多小花样</span><span class="wall-note">纸上有一朵大大的蓝绿色花，还有很多小图案。</span>
                 </span>
               </span>
             </a>
@@ -1113,12 +1060,72 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/art_05.jpg" data-work="25" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_01.jpg" data-work="22" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/thumbs/thumb_05.jpg"
-                srcset="images/thumbs/thumb_05.jpg 565w, images/art_05.jpg 1600w"
+                    src="images/thumbs/thumb_01.jpg"
+                srcset="images/thumbs/thumb_01.jpg 565w, images/art_01.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 22 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">22</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_02.jpg" data-work="23" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_02.jpg"
+                srcset="images/thumbs/thumb_02.jpg 565w, images/art_02.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 23 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">23</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_03.jpg" data-work="24" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_03.jpg"
+                srcset="images/thumbs/thumb_03.jpg 565w, images/art_03.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 24 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">24</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_04.jpg" data-work="25" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_04.jpg"
+                srcset="images/thumbs/thumb_04.jpg 565w, images/art_04.jpg 1600w"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1600"
                     height="2263"
@@ -1128,66 +1135,6 @@
                 </span>
                 <span class="wall-label">
                   <span class="wall-num">25</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_06.jpg" data-work="26" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_06.jpg"
-                srcset="images/thumbs/thumb_06.jpg 565w, images/art_06.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 26 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">26</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_07.jpg" data-work="27" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_07.jpg"
-                srcset="images/thumbs/thumb_07.jpg 565w, images/art_07.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 27 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">27</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_08.jpg" data-work="28" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_08.jpg"
-                srcset="images/thumbs/thumb_08.jpg 565w, images/art_08.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 28 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">28</span><span class="wall-note">铁铁画在纸上</span>
                 </span>
               </span>
             </a>
@@ -1206,12 +1153,72 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/art_09.jpg" data-work="29" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_05.jpg" data-work="26" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/thumbs/thumb_09.jpg"
-                srcset="images/thumbs/thumb_09.jpg 565w, images/art_09.jpg 1600w"
+                    src="images/thumbs/thumb_05.jpg"
+                srcset="images/thumbs/thumb_05.jpg 565w, images/art_05.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 26 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">26</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_06.jpg" data-work="27" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_06.jpg"
+                srcset="images/thumbs/thumb_06.jpg 565w, images/art_06.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 27 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">27</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_07.jpg" data-work="28" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_07.jpg"
+                srcset="images/thumbs/thumb_07.jpg 565w, images/art_07.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 28 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">28</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_08.jpg" data-work="29" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_08.jpg"
+                srcset="images/thumbs/thumb_08.jpg 565w, images/art_08.jpg 1600w"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1600"
                     height="2263"
@@ -1221,66 +1228,6 @@
                 </span>
                 <span class="wall-label">
                   <span class="wall-num">29</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_10.jpg" data-work="30" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_10.jpg"
-                srcset="images/thumbs/thumb_10.jpg 565w, images/art_10.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 30 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">30</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_11.jpg" data-work="31" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_11.jpg"
-                srcset="images/thumbs/thumb_11.jpg 565w, images/art_11.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 31 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">31</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_12.jpg" data-work="32" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_12.jpg"
-                srcset="images/thumbs/thumb_12.jpg 565w, images/art_12.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 32 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">32</span><span class="wall-note">铁铁画在纸上</span>
                 </span>
               </span>
             </a>
@@ -1299,12 +1246,72 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/art_13.jpg" data-work="33" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_09.jpg" data-work="30" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/thumbs/thumb_13.jpg"
-                srcset="images/thumbs/thumb_13.jpg 565w, images/art_13.jpg 1600w"
+                    src="images/thumbs/thumb_09.jpg"
+                srcset="images/thumbs/thumb_09.jpg 565w, images/art_09.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 30 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">30</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_10.jpg" data-work="31" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_10.jpg"
+                srcset="images/thumbs/thumb_10.jpg 565w, images/art_10.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 31 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">31</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_11.jpg" data-work="32" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_11.jpg"
+                srcset="images/thumbs/thumb_11.jpg 565w, images/art_11.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 32 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">32</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_12.jpg" data-work="33" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_12.jpg"
+                srcset="images/thumbs/thumb_12.jpg 565w, images/art_12.jpg 1600w"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1600"
                     height="2263"
@@ -1314,66 +1321,6 @@
                 </span>
                 <span class="wall-label">
                   <span class="wall-num">33</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_14.jpg" data-work="34" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_14.jpg"
-                srcset="images/thumbs/thumb_14.jpg 565w, images/art_14.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 34 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">34</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_15.jpg" data-work="35" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_15.jpg"
-                srcset="images/thumbs/thumb_15.jpg 565w, images/art_15.jpg 1600w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1600"
-                    height="2263"
-                    alt="铁铁的第 35 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">35</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_16.jpg" data-work="36" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_16.jpg"
-                srcset="images/thumbs/thumb_16.jpg 400w, images/art_16.jpg 1200w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1200"
-                    height="848"
-                    alt="铁铁的第 36 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">36</span><span class="wall-note">铁铁画在纸上</span>
                 </span>
               </span>
             </a>
@@ -1392,12 +1339,72 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/art_17.jpg" data-work="37" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_13.jpg" data-work="34" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/thumbs/thumb_17.jpg"
-                srcset="images/thumbs/thumb_17.jpg 400w, images/art_17.jpg 1200w"
+                    src="images/thumbs/thumb_13.jpg"
+                srcset="images/thumbs/thumb_13.jpg 565w, images/art_13.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 34 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">34</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_14.jpg" data-work="35" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_14.jpg"
+                srcset="images/thumbs/thumb_14.jpg 565w, images/art_14.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 35 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">35</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_15.jpg" data-work="36" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_15.jpg"
+                srcset="images/thumbs/thumb_15.jpg 565w, images/art_15.jpg 1600w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1600"
+                    height="2263"
+                    alt="铁铁的第 36 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">36</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_16.jpg" data-work="37" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_16.jpg"
+                srcset="images/thumbs/thumb_16.jpg 400w, images/art_16.jpg 1200w"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1200"
                     height="848"
@@ -1407,66 +1414,6 @@
                 </span>
                 <span class="wall-label">
                   <span class="wall-num">37</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_18.jpg" data-work="38" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_18.jpg"
-                srcset="images/thumbs/thumb_18.jpg 400w, images/art_18.jpg 1200w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1200"
-                    height="866"
-                    alt="铁铁的第 38 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">38</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_19.jpg" data-work="39" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_19.jpg"
-                srcset="images/thumbs/thumb_19.jpg 400w, images/art_19.jpg 1200w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1200"
-                    height="866"
-                    alt="铁铁的第 39 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">39</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_20.jpg" data-work="40" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_20.jpg"
-                srcset="images/thumbs/thumb_20.jpg 400w, images/art_20.jpg 1200w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1200"
-                    height="848"
-                    alt="铁铁的第 40 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">40</span><span class="wall-note">铁铁画在纸上</span>
                 </span>
               </span>
             </a>
@@ -1485,12 +1432,72 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/art_21.jpg" data-work="41" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_17.jpg" data-work="38" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/thumbs/thumb_21.jpg"
-                srcset="images/thumbs/thumb_21.jpg 400w, images/art_21.jpg 1200w"
+                    src="images/thumbs/thumb_17.jpg"
+                srcset="images/thumbs/thumb_17.jpg 400w, images/art_17.jpg 1200w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1200"
+                    height="848"
+                    alt="铁铁的第 38 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">38</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_18.jpg" data-work="39" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_18.jpg"
+                srcset="images/thumbs/thumb_18.jpg 400w, images/art_18.jpg 1200w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1200"
+                    height="866"
+                    alt="铁铁的第 39 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">39</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_19.jpg" data-work="40" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_19.jpg"
+                srcset="images/thumbs/thumb_19.jpg 400w, images/art_19.jpg 1200w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1200"
+                    height="866"
+                    alt="铁铁的第 40 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">40</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_20.jpg" data-work="41" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_20.jpg"
+                srcset="images/thumbs/thumb_20.jpg 400w, images/art_20.jpg 1200w"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="1200"
                     height="848"
@@ -1500,66 +1507,6 @@
                 </span>
                 <span class="wall-label">
                   <span class="wall-num">41</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_22.jpg" data-work="42" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_22.jpg"
-                srcset="images/thumbs/thumb_22.jpg 400w, images/art_22.jpg 848w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="848"
-                    height="1200"
-                    alt="铁铁的第 42 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">42</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_23.jpg" data-work="43" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_23.jpg"
-                srcset="images/thumbs/thumb_23.jpg 400w, images/art_23.jpg 848w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="848"
-                    height="1200"
-                    alt="铁铁的第 43 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">43</span><span class="wall-note">铁铁画在纸上</span>
-                </span>
-              </span>
-            </a>
-          </li>
-          <li class="hang">
-            <a class="hang-link" href="images/art_24.jpg" data-work="44" data-detail="铁铁画在纸上">
-              <span class="plate">
-                <span class="mat">
-                  <img
-                    src="images/thumbs/thumb_24.jpg"
-                srcset="images/thumbs/thumb_24.jpg 400w, images/art_24.jpg 848w"
-                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="848"
-                    height="1200"
-                    alt="铁铁的第 44 张画"
-                loading="lazy"
-                    decoding="async">
-                </span>
-                <span class="wall-label">
-                  <span class="wall-num">44</span><span class="wall-note">铁铁画在纸上</span>
                 </span>
               </span>
             </a>
@@ -1578,12 +1525,72 @@
         <hr class="rule">
         <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/art_25.jpg" data-work="45" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_21.jpg" data-work="42" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/thumbs/thumb_25.jpg"
-                srcset="images/thumbs/thumb_25.jpg 400w, images/art_25.jpg 848w"
+                    src="images/thumbs/thumb_21.jpg"
+                srcset="images/thumbs/thumb_21.jpg 400w, images/art_21.jpg 1200w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="1200"
+                    height="848"
+                    alt="铁铁的第 42 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">42</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_22.jpg" data-work="43" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_22.jpg"
+                srcset="images/thumbs/thumb_22.jpg 400w, images/art_22.jpg 848w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="848"
+                    height="1200"
+                    alt="铁铁的第 43 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">43</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_23.jpg" data-work="44" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_23.jpg"
+                srcset="images/thumbs/thumb_23.jpg 400w, images/art_23.jpg 848w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="848"
+                    height="1200"
+                    alt="铁铁的第 44 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">44</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_24.jpg" data-work="45" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_24.jpg"
+                srcset="images/thumbs/thumb_24.jpg 400w, images/art_24.jpg 848w"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="848"
                     height="1200"
@@ -1597,16 +1604,29 @@
               </span>
             </a>
           </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="view room" id="room-13" data-room="13" aria-labelledby="room-13-title">
+      <div class="wrap">
+        <header class="room-head">
+          <p class="kicker">儿童画展</p>
+          <h2 id="room-13-title" tabindex="-1">展厅十三</h2>
+          <p class="room-lead">早些时候的画。</p>
+        </header>
+        <hr class="rule">
+        <ul class="wall">
           <li class="hang">
-            <a class="hang-link" href="images/art_26.jpg" data-work="46" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_25.jpg" data-work="46" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/thumbs/thumb_26.jpg"
-                srcset="images/thumbs/thumb_26.jpg 400w, images/art_26.jpg 1200w"
+                    src="images/thumbs/thumb_25.jpg"
+                srcset="images/thumbs/thumb_25.jpg 400w, images/art_25.jpg 848w"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="1200"
-                    height="848"
+                    width="848"
+                    height="1200"
                     alt="铁铁的第 46 张画"
                 loading="lazy"
                     decoding="async">
@@ -1618,15 +1638,15 @@
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/art_27.jpg" data-work="47" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_26.jpg" data-work="47" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
-                    src="images/thumbs/thumb_27.jpg"
-                srcset="images/thumbs/thumb_27.jpg 400w, images/art_27.jpg 849w"
+                    src="images/thumbs/thumb_26.jpg"
+                srcset="images/thumbs/thumb_26.jpg 400w, images/art_26.jpg 1200w"
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
-                    width="849"
-                    height="1200"
+                    width="1200"
+                    height="848"
                     alt="铁铁的第 47 张画"
                 loading="lazy"
                     decoding="async">
@@ -1638,7 +1658,27 @@
             </a>
           </li>
           <li class="hang">
-            <a class="hang-link" href="images/art_28.jpg" data-work="48" data-detail="铁铁画在纸上">
+            <a class="hang-link" href="images/art_27.jpg" data-work="48" data-detail="铁铁画在纸上">
+              <span class="plate">
+                <span class="mat">
+                  <img
+                    src="images/thumbs/thumb_27.jpg"
+                srcset="images/thumbs/thumb_27.jpg 400w, images/art_27.jpg 849w"
+                    sizes="(max-width: 759px) calc(100vw - 56px), 420px"
+                    width="849"
+                    height="1200"
+                    alt="铁铁的第 48 张画"
+                loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="wall-label">
+                  <span class="wall-num">48</span><span class="wall-note">铁铁画在纸上</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="hang">
+            <a class="hang-link" href="images/art_28.jpg" data-work="49" data-detail="铁铁画在纸上">
               <span class="plate">
                 <span class="mat">
                   <img
@@ -1647,12 +1687,12 @@
                     sizes="(max-width: 759px) calc(100vw - 56px), 420px"
                     width="848"
                     height="1200"
-                    alt="铁铁的第 48 张画"
+                    alt="铁铁的第 49 张画"
                 loading="lazy"
                     decoding="async">
                 </span>
                 <span class="wall-label">
-                  <span class="wall-num">48</span><span class="wall-note">铁铁画在纸上</span>
+                  <span class="wall-num">49</span><span class="wall-note">铁铁画在纸上</span>
                 </span>
               </span>
             </a>
@@ -1682,7 +1722,7 @@
     <a id="room-prev" href="#room-1">上一展厅</a>
     <div class="room-where">
       <p class="room-name" id="room-name">展厅一</p>
-      <p class="room-count" id="room-count">1 / 12</p>
+      <p class="room-count" id="room-count">1 / 13</p>
     </div>
     <a id="room-next" href="#room-2">下一展厅</a>
   </nav>
